@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historia – podsumowanie (prototyp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F5C; --link:#13287A; --text:#1A1C22; --muted:#6B7180;
+    --border:#E2E5EB; --head:#F4F5F8; --sel:#E6EFFB; --neg:#DD1E36; --bg:#fff;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{padding-bottom:72px;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  svg{flex:none}
+  .neg{color:var(--neg)}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:6px}
+  .no-ring:focus-visible{outline:none}
+  #spH:focus{outline:none}
+
+  /* ---------- Header ---------- */
+  .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;height:72px;padding:0 24px;background:#fff;border-bottom:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;width:232px;flex:none}
+  .logo-mark{width:28px;height:28px;border-radius:7px;background:var(--navy);position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-4px;left:10px;width:8px;height:8px;border-radius:50%;background:var(--neg)}
+  .gsearch{flex:1;max-width:720px;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid #8A90A0;border-radius:6px;color:var(--muted)}
+  .gsearch input{border:0;outline:0;font:inherit;flex:1;min-width:0;background:none}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:28px;color:var(--navy)}
+  .ctx small{display:block;color:var(--muted);font-size:12px}
+  .ctx{display:flex;align-items:center;gap:10px;font-size:14px}
+  .inline{display:flex;align-items:center;gap:6px}
+  .btn-out{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--border);border-radius:6px}
+  .hamburger{display:none}
+
+  /* ---------- Layout ---------- */
+  .shell{display:grid;grid-template-columns:280px minmax(0,1fr) auto;min-height:calc(100vh - 72px - 56px)}
+  .sidenav{border-right:1px solid var(--border);padding:16px 20px;background:#fff}
+  .nav-item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:8px;font-size:14px;text-align:left}
+  .nav-item .chev{margin-left:auto}
+  .nav-sub{padding-left:34px}
+  .nav-item.active{background:var(--sel);font-weight:600;position:relative}
+  .nav-item.active::after{content:"";position:absolute;right:-21px;top:0;bottom:0;width:2px;background:var(--navy)}
+  .nav-sep{height:1px;background:var(--border);margin:12px -20px}
+  .main{padding:40px clamp(16px,4vw,64px) 64px;min-width:0}
+  .content{max-width:1880px}
+
+  h1{font-size:24px;font-weight:600;margin:0 0 4px}
+  .subtitle{font-size:15px;font-weight:600;margin:0 0 24px}
+
+  /* ---------- Filters ---------- */
+  .filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .tsearch{display:flex;align-items:center;gap:10px;height:40px;width:380px;max-width:100%;padding:0 14px;border:1px solid #8A90A0;border-radius:6px;color:var(--muted)}
+  .tsearch input{border:0;outline:0;font:inherit;flex:1;min-width:0;background:none}
+  .fbtn{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--border);border-radius:6px;font-size:14px;white-space:nowrap;color:var(--text)}
+  .fbtn svg{color:var(--navy)}
+  .fscroll{display:contents}
+  .chips{display:flex;gap:8px;margin:16px 0 18px}
+  .chip{height:32px;padding:0 16px;border:1px solid var(--border);border-radius:16px;font-size:13px}
+
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .meta .divider{width:1px;height:20px;background:var(--border)}
+  .meta-actions{margin-left:auto;display:flex;gap:24px}
+  .link-btn{display:flex;align-items:center;gap:8px;color:var(--link);font-size:14px;font-weight:500}
+  .link-btn .ico{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+
+  /* ---------- Collapse (grid-rows trick) ---------- */
+  .collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms ease-in-out, opacity 200ms ease-out;opacity:0}
+  .collapse.open{grid-template-rows:1fr;opacity:1}
+  .collapse > .inner{overflow:hidden;min-height:0}
+  .collapse:not(.open) > .inner{visibility:hidden;transition:visibility 0s 300ms}
+
+  /* ---------- Summary ---------- */
+  .summary h2{font-size:16px;font-weight:600;margin:28px 0 14px}
+  .sum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;align-items:start;padding-bottom:4px}
+  .sum-card{border:1px solid var(--border);border-radius:var(--radius);background:#fff;overflow:hidden;transition:box-shadow 150ms ease-in-out}
+  .sum-card:hover{box-shadow:0 2px 10px rgba(16,24,64,.06)}
+  .sum-toggle{display:block;width:100%;text-align:left;padding:18px 20px}
+  .sum-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:12px}
+  .chev-c{width:20px;height:20px;border-radius:50%;background:var(--sel);display:grid;place-items:center;color:var(--navy);transition:transform 200ms ease-in-out}
+  .sum-card.expanded .chev-c{transform:rotate(180deg)}
+  .totals{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .totals strong{display:block;font-size:14px;font-weight:600;color:var(--text)}
+  .totals span{font-size:12px;color:var(--muted)}
+  .totals strong.neg{color:var(--neg)}
+  .acc-table{width:100%;border-collapse:collapse;border-top:1px solid var(--border)}
+  .acc-table th{background:var(--head);font-weight:500;font-size:12px;text-align:left;padding:10px 20px}
+  .acc-table th:not(:first-child),.acc-table td:not(:first-child){text-align:right}
+  .acc-table td{padding:10px 20px;vertical-align:top;font-size:12px}
+  .acc-table tr + tr td{border-top:1px solid #F0F1F4}
+  .acc-name{font-weight:500}
+  .acc-nrb{color:var(--muted);font-size:12px;margin-top:2px}
+
+  /* ---------- Transactions table ---------- */
+  .tx-wrap{margin-top:32px}
+  .tx{width:100%;border-collapse:collapse}
+  .tx thead th{background:var(--head);text-align:left;font-weight:500;font-size:13px;padding:14px 12px;border-bottom:1px solid var(--border)}
+  .tx td{padding:16px 12px;vertical-align:top;border-bottom:1px solid var(--border)}
+  .tx .c-amt,.tx .c-bal{text-align:right}
+  .tx th.c-amt,.tx th.c-bal{text-align:right}
+  .tx .c-info{min-width:260px}
+  .tx .c-chk{width:44px}
+  .tx .c-date{width:120px;color:var(--muted)}
+  .tx .c-date div:first-child{color:var(--text)}
+  .tx .c-ico{width:56px}
+  .tx .c-type{width:150px}
+  .tx .c-amt{width:130px}
+  .tx .c-bal{width:160px;font-weight:600}
+  .tx .c-menu{width:48px;text-align:right}
+  .cb{width:20px;height:20px;border:1.5px solid #8A90A0;border-radius:4px;display:inline-block}
+  .tico{width:40px;height:40px;border-radius:50%;background:var(--sel);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .ttitle{font-weight:500;text-transform:uppercase;margin-bottom:2px}
+  .dl{display:grid;grid-template-columns:110px 1fr;gap:2px 16px;margin:0}
+  .dl dt{color:var(--muted)}
+  .dl dd{margin:0;overflow-wrap:anywhere}
+  .kebab{width:28px;height:28px;border-radius:50%;background:var(--head);display:inline-grid;place-items:center;color:var(--navy)}
+  .colset{color:var(--navy)}
+
+  /* ---------- Footer ---------- */
+  footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px 32px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+  footer nav{display:flex;flex-wrap:wrap;gap:24px;color:var(--link)}
+
+  /* ---------- Overlay nav (mobile) ---------- */
+  .backdrop{display:none}
+
+
+  /* ---------- Koncept 2: panel boczny ---------- */
+  :root{--pw:clamp(520px,34vw,640px)}
+  .side-panel{width:0;overflow:clip;background:#fff;border-left:1px solid transparent;visibility:hidden;transition:width 300ms ease-in-out, visibility 0s 300ms}
+  .side-panel.open{width:var(--pw);border-left-color:var(--border);visibility:visible;transition:width 300ms ease-in-out}
+  .sp-inner{width:var(--pw);position:sticky;top:72px;height:calc(100vh - 72px);display:flex;flex-direction:column}
+  .sp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:28px 24px 20px;border-bottom:1px solid var(--border)}
+  .sp-head h2{font-size:20px;font-weight:600;margin:0 0 4px}
+  .sp-head p{margin:0;color:var(--muted);font-size:14px}
+  .sp-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--navy);flex:none}
+  .sp-close:hover{background:var(--head)}
+  .sp-body{overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+  .pcard{flex:none;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;container-type:inline-size}
+  .prow{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:2px 10px;align-items:end;padding:10px 16px}
+  .prow + .prow{border-top:1px solid var(--border)}
+  .prow.head{background:var(--head);padding-top:12px;padding-bottom:12px}
+  .prow .v{text-align:right}
+  .prow.head .gname{font-size:13px;font-weight:600}
+  .prow.head .v small{display:block;font-size:11px;color:var(--muted);margin-bottom:0}
+  .prow.head .v strong{font-size:13px;font-weight:600}
+  .prow.acc .n{font-size:12px;font-weight:500;color:var(--text)}
+  .prow.acc .nrb{font-size:12px;font-weight:400;color:var(--muted);white-space:normal}
+  .prow.acc .v{font-size:12px}
+  @container (max-width:420px){
+    /* koncept 2 */
+    body:not(.k3) .prow{grid-template-columns:1fr 1fr}
+    body:not(.k3) .prow .who{grid-column:1/-1;margin-bottom:2px}
+    body:not(.k3) .prow .v{text-align:left}
+  }
+
+
+  /* ---------- Koncept 3: panel wg makiety (przesuwa treść, bez przyciemnienia) ---------- */
+  body.k3{--pw:clamp(460px,32vw,680px)}
+  body.k3.panel-open .main{padding-left:clamp(16px,2vw,32px);padding-right:clamp(16px,2vw,32px)}
+  @media (min-width:721px){
+    body.k3 .main{padding-top:24px}
+    body.k3 h1{font-size:20px;line-height:1.45;margin-bottom:2px}
+    body.k3 .subtitle{font-size:15px;margin-bottom:20px}
+    body.k3 .sp-head{padding-top:24px;padding-bottom:16px;align-items:center}
+    body.k3 .sp-head > div{align-self:flex-start}
+    body.k3 .sp-head h2{font-size:20px;line-height:1.45;margin:0 0 2px}
+    body.k3 .sp-head p{font-size:13px}
+    body.k3 .sp-close{align-self:flex-start;margin-top:1px}
+  }
+  .pcard{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content}
+  .prow.acc .nrb{white-space:nowrap}
+  .prow{grid-column:1/-1;grid-template-columns:subgrid;gap:2px 24px;padding:10px 16px;align-items:end}
+  .prow.head{padding:12px 16px}
+  /* Koncept 2: szerszy panel, układ kolumnowy jak na makiecie */
+  body:not(.k3){--pw:clamp(600px,40vw,760px)}
+  @container (max-width:380px){
+    body.k3 .prow{grid-template-columns:1fr 1fr}
+    body.k3 .prow .who{grid-column:1/-1;margin-bottom:2px}
+    body.k3 .prow .v{text-align:left}
+  }
+  @media (min-width:721px){
+    body.k3 .side-panel{position:static;z-index:auto;background:none;transform:none;box-shadow:none;width:0;border-left:0;overflow:visible;transition:width 300ms ease-in-out, visibility 0s 300ms}
+    body.k3 .side-panel.open{width:var(--pw);transition:width 300ms ease-in-out}
+    body.k3 .sp-inner{position:fixed;top:72px;right:0;bottom:0;height:auto;z-index:20;background:#fff;border-left:1px solid var(--border);transform:translateX(100%);transition:transform 300ms ease-in-out}
+    body.k3 .side-panel.open .sp-inner{transform:none}
+    body.k3.panel-open footer{padding-right:calc(var(--pw) + 32px)}
+    body.k3.panel-open .backdrop{display:none}
+  }
+
+
+  /* ---------- Koncept 4: panel jak w k3, w środku rozwijane karty ---------- */
+  .sp-stack{display:flex;flex-direction:column;gap:16px}
+  body.k4 .sp-tables, body:not(.k4) .sp-cards{display:none}
+  .sp-cards .sum-card{flex:none}
+  .sp-cards .sum-toggle{padding:16px}
+  .sp-cards .sum-title{margin-bottom:10px}
+  .sp-cards .acc-table th, .sp-cards .acc-table td{padding-left:16px;padding-right:16px}
+  .sp-cards .sum-card{container-type:inline-size}
+  .sp-cards .acc-nrb{white-space:normal}
+  .sp-cards .acc-table td:not(:first-child){white-space:nowrap}
+  @container (max-width:360px){
+    .sp-cards .acc-table thead tr, .sp-cards .acc-table tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:0 16px}
+    .sp-cards .acc-table thead th:first-child{display:none}
+    .sp-cards .acc-table th, .sp-cards .acc-table td{padding:0 !important;text-align:left !important;border:0 !important}
+    .sp-cards .acc-table thead tr{padding-top:8px;padding-bottom:8px;background:var(--head)}
+    .sp-cards .acc-table th{background:none}
+    .sp-cards .acc-table tbody tr{padding-top:10px;padding-bottom:10px}
+    .sp-cards .acc-table tbody tr + tr{border-top:1px solid #F0F1F4}
+    .sp-cards .acc-table td:first-child{grid-column:1/-1;margin-bottom:4px}
+  }
+  @media (max-width:720px){
+    .sp-cards .acc-table td[data-l]::before{display:none}
+  }
+
+  /* Panel podsumowania: bez szarości – drugorzędny tekst w kolorze podstawowym */
+  .side-panel .sp-head p,
+  .side-panel .prow.head .v small,
+  .side-panel .prow.acc .nrb,
+  .side-panel .totals span,
+  .side-panel .acc-nrb{color:var(--text)}
+  /* Grubości fontów w panelu wg makiet */
+  .side-panel .sp-head h2{font-weight:500}
+  .side-panel .prow.head .gname{font-weight:500}
+  .side-panel .prow.head .v small{font-weight:400}
+  .side-panel .prow.head .v strong{font-weight:600}
+  .side-panel .prow.acc .n{font-weight:400}
+  .side-panel .prow.acc .nrb{font-size:12px;font-weight:600}
+  .side-panel .prow.acc .v{font-weight:600}
+  .side-panel .sp-cards .sum-title{font-weight:500}
+  .side-panel .sp-cards .totals strong{font-weight:600}
+  .side-panel .sp-cards .acc-name{font-weight:400}
+  .side-panel .sp-cards .acc-table td:not(:first-child){font-weight:600}
+  /* Odstępy między etykietą a wartością w panelu (+4 px) */
+  .side-panel .prow.head .v small{margin-bottom:4px}
+  .side-panel .prow.acc .nrb{margin-top:4px}
+  .side-panel .prow .who{margin-bottom:0}
+  .side-panel .sp-cards .totals strong{margin-bottom:4px}
+  .side-panel .sp-cards .acc-nrb{margin-top:4px}
+  /* Koncept 3: skrócony numer rachunku */
+  .nrb-short{display:none}
+  body.k3 .nrb-short{display:inline}
+  body.k3 .nrb-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body.k3 .prow{column-gap:16px}
+
+  /* ---------- Koncept 5: lista na siatce ---------- */
+  .sp-list{display:none}
+  body.k5 .sp-list{display:block}
+  body.k5 .sp-tables{display:none}
+  .sp-list .slist td{width:140px}
+  .sp-list .slist .a-name{display:block;min-width:0;margin:0 0 4px}
+  /* Styl spójny z tabelą transakcji na stronie */
+  .sp-list .slist thead th{background:var(--head);font-size:13px;font-weight:500;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .sp-list .slist th, .sp-list .slist td{padding-left:16px;padding-right:16px}
+  .sp-list .slist td{width:132px;padding-left:8px}
+  .sp-list .slist .g-row th, .sp-list .slist .g-row td{padding-top:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .sp-list .slist tbody:first-of-type .g-row th, .sp-list .slist tbody:first-of-type .g-row td{padding-top:16px}
+  .sp-list .slist .a-row th, .sp-list .slist .a-row td{padding-top:12px;padding-bottom:12px;border-top:0;border-bottom:1px solid var(--border)}
+  .sp-list .slist .a-nrb{font-size:12px}
+  @media (max-width:720px){
+    .sp-list .slist, .sp-list .slist thead, .sp-list .slist tbody{display:block}
+    .sp-list .slist tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:4px;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .sp-list .slist th, .sp-list .slist td{display:block;width:auto;padding:0 !important;border:0 !important;text-align:left !important}
+    .sp-list .slist tr > th:first-child{grid-column:1/-1}
+    .sp-list .slist thead tr{background:var(--head)}
+    .sp-list .slist thead th{background:none}
+    .sp-list .slist thead th:first-child{display:none}
+    .sp-list .slist .g-row{padding-top:20px}
+    .sp-list .slist tbody:first-of-type .g-row{padding-top:16px}
+  }
+  .slist{width:100%;border-collapse:collapse;font-size:13px;color:var(--text)}
+  .slist th, .slist td{text-align:left;font-weight:400;padding:0}
+  .slist td{text-align:right;width:180px;padding-left:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .slist thead th{font-size:12px;font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--text)}
+  .slist thead th:not(:first-child){text-align:right}
+  .slist .g-row th, .slist .g-row td{font-weight:600;padding-top:24px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .slist tbody:first-of-type .g-row th, .slist tbody:first-of-type .g-row td{padding-top:16px}
+  .slist .a-row th, .slist .a-row td{padding-top:10px;padding-bottom:10px;vertical-align:baseline}
+  .slist .a-row + .a-row th, .slist .a-row + .a-row td{border-top:1px solid #F0F1F4}
+  .slist .a-name{display:inline-block;min-width:170px;margin-right:16px}
+  .slist .a-nrb{font-size:12px}
+  .slist .nrb-short{display:none}
+  .slist td.neg{color:var(--neg)}
+  @media (max-width:720px){
+    .slist td{width:auto;padding-left:12px}
+    .slist .a-name{display:block;min-width:0;margin:0 0 2px}
+    .slist .nrb-short{display:inline}
+    .slist .nrb-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  }
+  /* ---------- Przełącznik konceptów (tylko prototyp) ---------- */
+  .proto-switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:4px;background:#14182B;border-radius:999px;box-shadow:0 6px 24px rgba(10,15,40,.25);color:#fff;font-size:13px}
+  .proto-switch .lbl{padding:0 8px 0 12px;color:#A3A9BF}
+  .proto-switch button{white-space:nowrap;padding:8px 16px;border-radius:999px;font-weight:600;color:#fff;transition:background 150ms ease-in-out,color 150ms ease-in-out}
+  .proto-switch button[aria-pressed="true"]{background:#fff;color:#14182B}
+  .proto-switch :focus-visible{outline-color:#fff}
+
+  @media (max-width:1680px){
+    .side-panel,.side-panel.open{position:fixed;top:72px;right:0;bottom:0;z-index:45;width:var(--pw);border-left:1px solid var(--border)}
+    .side-panel{transform:translateX(100%);transition:transform 300ms ease-in-out, visibility 0s 300ms}
+    .side-panel.open{transform:none;box-shadow:-8px 0 40px rgba(10,15,40,.15);transition:transform 300ms ease-out}
+    .sp-inner{position:static;height:100%}
+    body.panel-open .backdrop{display:block;position:fixed;inset:72px 0 0;background:rgba(10,15,40,.35);z-index:35}
+  }
+  @media (max-width:720px){
+    :root, body:not(.k3), body.k3{--pw:100vw}
+    .sp-head{padding:20px 16px 16px}
+    .sp-body{padding:16px 16px 88px}
+    .proto-switch .lbl{display:none}
+    .proto-switch .ps-long{display:none}
+    .proto-switch button{padding:8px 14px}
+  }
+
+
+  /* Tabela reaguje na szerokość obszaru treści (działa też przy panelu przesuwającym treść) */
+  .main{container:main / inline-size}
+
+
+  /* ---------- Stabilny pasek filtrów i meta (bez przeskakiwania przycisków) ---------- */
+  .meta-info{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;min-width:0}
+  .meta-info b{white-space:nowrap}
+  .link-btn{white-space:nowrap}
+  @media (min-width:721px){
+    .filters{flex-wrap:nowrap}
+    .tsearch{flex:0 1 380px;min-width:220px}
+    .fbtn{flex:none}
+    .meta{flex-wrap:nowrap;align-items:flex-start}
+    .meta-info{flex:1 1 auto}
+    .meta-actions{flex:none;margin-left:auto;width:auto}
+    @container main (max-width:860px){
+      .fbtn-opt{display:none}
+      .meta-info{flex-direction:column;align-items:flex-start}
+      .meta-info .divider{display:none}
+    }
+  }
+  /* Koncept 3: węższe boczne paddingi w panelu */
+  body.k3 .sp-head{padding-left:16px;padding-right:12px}
+  body.k3 .sp-body{padding-left:16px;padding-right:16px}
+
+
+  /* ---------- Tabela: stałe kolumny, poziomy scroll, przypięta kolumna akcji ---------- */
+  .tx-wrap{overflow-x:auto;position:relative}
+  .tx{min-width:1080px}
+  .tx thead th{white-space:nowrap}
+  .tx .c-info{min-width:380px}
+  .tx .dl dd{overflow-wrap:normal}
+  .tx .c-menu{position:sticky;right:0;z-index:1;background:#fff}
+  .tx thead .c-menu{background:var(--head)}
+
+  /* ================= Responsive ================= */
+  @media (max-width:1100px){
+    .shell{grid-template-columns:minmax(0,1fr) auto}
+    .sidenav{position:fixed;top:72px;bottom:0;left:0;width:300px;z-index:40;transform:translateX(-100%);transition:transform 200ms ease-in-out;overflow:auto}
+    .nav-item.active::after{display:none}
+    body.nav-open .sidenav{transform:none;box-shadow:0 0 40px rgba(0,0,0,.15)}
+    body.nav-open .backdrop{display:block;position:fixed;inset:72px 0 0;background:rgba(10,15,40,.35);z-index:35}
+    .hamburger{display:grid;place-items:center;width:40px;height:40px;color:var(--navy)}
+    .logo{width:auto}
+    .gsearch{max-width:none}
+    .ctx,.lang{display:none}
+    .sum-grid{grid-template-columns:1fr;max-width:none}
+  }
+  @media (max-width:860px){
+  }
+  @media (max-width:720px){
+    .topbar{gap:12px;padding:0 12px}
+    .gsearch{display:none}
+    .timer,.btn-out span{display:none}
+    .top-actions{gap:16px}
+    .btn-out{padding:0 10px}
+    .main{padding:24px 16px 48px}
+    h1{font-size:22px}
+    .subtitle{font-size:15px;margin-bottom:20px}
+    .tsearch{width:100%}
+    .filters{gap:8px}
+    .fscroll{display:flex;gap:8px;overflow-x:auto;width:100%;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+    .fscroll::-webkit-scrollbar{display:none}
+    .meta .divider{display:none}
+    .meta-actions{flex-direction:column;gap:12px;margin-left:0;width:100%}
+    .sum-toggle{padding:16px}
+    .totals strong{font-size:14px}
+    .totals span{font-size:12px}
+    /* account table -> stacked */
+    .acc-table thead{display:none}
+    .acc-table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 18px}
+    .acc-table tr + tr{border-top:1px solid #F0F1F4}
+    .acc-table td{padding:0;border:0 !important;text-align:left !important}
+    .acc-table td:first-child{grid-column:1/-1}
+    .acc-table td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:12px}
+    /* transactions table -> cards */
+    .tx{min-width:0}
+    .tx .c-info{min-width:0}
+    .tx-wrap{overflow:visible}
+    .tx thead{display:none}
+    .tx, .tx tbody{display:block}
+    .tx tr{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"chk date amt" ". info info" ". bal bal";gap:6px 10px;padding:16px 0;border-bottom:1px solid var(--border)}
+    .tx td{padding:0;border:0;width:auto !important;display:block}
+    .tx .c-chk{grid-area:chk}
+    .tx .c-date{grid-area:date;display:flex;gap:8px}
+    .tx .c-date div + div{display:none}
+    .tx .c-amt{grid-area:amt;font-weight:600}
+    .tx .c-info{grid-area:info}
+    .tx .c-bal{grid-area:bal;text-align:left;font-weight:500;color:var(--muted)}
+    .tx .c-bal::before{content:"Saldo po operacji: "}
+    .tx .c-bal b{color:var(--text)}
+    .tx .c-menu{display:none}
+    .dl{grid-template-columns:1fr;gap:0}
+    .dl dt{margin-top:6px;font-size:12px}
+    .dl dt:first-child{margin-top:0}
+    footer{padding:16px}
+  }
+
+  /* ---------- Koncept 2: sheet od samej góry, scrim przykrywa też topbar ---------- */
+  body:not(.k3) .side-panel, body:not(.k3) .side-panel.open{position:fixed;top:0;right:0;bottom:0;z-index:50;width:var(--pw);border-left:1px solid var(--border)}
+  body:not(.k3) .side-panel{transform:translateX(100%);transition:transform 300ms ease-in-out, visibility 0s 300ms}
+  body:not(.k3) .side-panel.open{transform:none;box-shadow:-8px 0 40px rgba(10,15,40,.18);transition:transform 300ms ease-out}
+  body:not(.k3) .sp-inner{position:static;height:100%}
+  body:not(.k3).panel-open{overflow:hidden}
+  body:not(.k3).panel-open .backdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(10,15,40,.4);animation:scrimIn 200ms ease-out}
+  @keyframes scrimIn{from{opacity:0}to{opacity:1}}
+  .proto-switch{z-index:80}
+  body.no-anim *{transition:none !important}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="hamburger" id="hamburger" aria-label="Otwórz nawigację" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="logo"><span class="logo-mark" aria-hidden="true"></span>Bank</div>
+  <label class="gsearch">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input placeholder="Znajdź produkt, usługę…" aria-label="Znajdź produkt, usługę">
+  </label>
+  <div class="top-actions">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Powiadomienia"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+    <span class="inline lang">PL <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="ctx"><span><small>Nazwa firmy</small>Kontekst 1</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="inline timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M17 3v3h3"/></svg>5:00</span>
+    <button class="btn-out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>Wyloguj</span></button>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <nav class="sidenav" aria-label="Nawigacja główna">
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg>Zwiń nawigację</button>
+    <div class="nav-sep"></div>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Strona główna</button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transakcje<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4M8 13h8"/></svg>Rachunki<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
+    <button class="nav-item nav-sub">Rachunki bieżące</button>
+    <button class="nav-item nav-sub active" aria-current="page">Historia</button>
+    <button class="nav-item nav-sub">Blokady</button>
+    <button class="nav-item nav-sub">Wyciągi i raporty</button>
+    <button class="nav-item nav-sub">Potwierdzanie sald na koniec roku</button>
+    <button class="nav-item nav-sub">Rachunki zamknięte</button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18"/></svg>Produkty<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M14 4H6v16h12V8z"/><path d="m11 15 6-6"/></svg>Wnioski</button>
+    <div class="nav-sep"></div>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Administracja<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ustawienia<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>Starsza wersja serwisu</button>
+  </nav>
+
+  <main class="main">
+    <div class="content">
+      <h1>Historia</h1>
+      <p class="subtitle">Lista transakcji dla <span id="subCount">7</span> rachunków z godz. 8:44</p>
+
+      <div class="filters">
+        <label class="tsearch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input placeholder="Znajdź kontrahenta lub tytuł operacji" aria-label="Znajdź kontrahenta lub tytuł operacji">
+        </label>
+        <div class="fscroll">
+          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Data</button>
+          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/></svg>Kwota</button>
+          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4"/></svg>Rachunki</button>
+          <button class="fbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Wszystkie filtry</button>
+        </div>
+      </div>
+      <div class="chips"><button class="chip">Uznania</button><button class="chip">Obciążenia</button></div>
+
+      <div class="meta">
+        <div class="meta-info">
+          <span>Oglądasz <b id="cnt"></b></span>
+          <span class="divider"></span>
+          <span>Data operacji: <b>od 2026-10-18 do 2026-10-25</b></span>
+        </div>
+        <div class="meta-actions">
+          <button class="link-btn" id="sumToggle" aria-expanded="false" aria-controls="summary">
+            <span class="ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span>
+            <span id="sumLabel">Pokaż podsumowanie</span>
+          </button>
+          <button class="link-btn">
+            <span class="ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v14M6 12l6 6 6-6"/></svg></span>
+            Pobierz zestawienie
+          </button>
+        </div>
+      </div>
+
+      <section class="collapse summary" id="summary" aria-labelledby="sumH">
+        <div class="inner">
+          <h2 id="sumH">Rachunki razem (<span id="accCount"></span>)</h2>
+          <div class="sum-grid" id="sumGrid"></div>
+        </div>
+      </section>
+
+      <div class="tx-wrap">
+        <table class="tx">
+          <thead>
+            <tr>
+              <th class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz wszystkie"></span></th>
+              <th class="c-date">Data operacji<br>Data waluty</th>
+              <th class="c-ico"><span class="sr-only">Ikona</span></th>
+              <th class="c-info">Dane operacji</th>
+              <th class="c-type">Typ operacji</th>
+              <th class="c-amt">Kwota</th>
+              <th class="c-bal">Saldo po operacji</th>
+              <th class="c-menu"><svg class="colset" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Ustawienia kolumn"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 4v16M15 4v16"/></svg></th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side-panel" id="sidePanel" aria-labelledby="spH" role="region">
+    <div class="sp-inner">
+      <div class="sp-head">
+        <div><h2 id="spH" tabindex="-1">Podsumowanie</h2><p>Rachunki (<span id="spCount"></span>)</p></div>
+        <button class="sp-close" id="spClose" aria-label="Zamknij podsumowanie">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="sp-body" id="spBody"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="proto-switch" role="group" aria-label="Przełącz koncept">
+  <span class="lbl">Prototyp</span>
+  <button data-concept="1" aria-pressed="true"><span class="ps-long">Koncept </span>1</button>
+  <button data-concept="2" aria-pressed="false"><span class="ps-long">Koncept </span>2</button>
+  <button data-concept="3" aria-pressed="false"><span class="ps-long">Koncept </span>3</button>
+  <button data-concept="4" aria-pressed="false"><span class="ps-long">Koncept </span>4</button>
+  <button data-concept="5" aria-pressed="false"><span class="ps-long">Koncept </span>5</button>
+</div>
+
+<footer>
+  <span>© 2026 Bank</span>
+  <nav><span>Bezpieczeństwo</span><span>Pomoc</span><span>Kontakt</span><span>Mapa serwisu</span></nav>
+</footer>
+
+<script>
+/* ---------- Dane ---------- */
+const groups = [
+  { id:'pln', currency:'PLN', accounts:[
+    { name:'Rachunek bieżący',      nrb:'84 1020 1026 0000 1802 0463 7858', cr:68420.00, db:-12315.48 },
+    { name:'Rachunek pomocniczy',   nrb:'61 1020 1026 0000 1702 0512 3344', cr:31200.00, db:-4980.22 },
+    { name:'Rachunek VAT',          nrb:'12 1020 1026 0000 1902 0698 1120', cr:8242.06,  db:-566.36 },
+  ]},
+  { id:'eur', currency:'EUR', accounts:[
+    { name:'Rachunek walutowy',     nrb:'45 1020 1026 0000 1102 0711 9087', cr:18450.00, db:-6210.75 },
+    { name:'Rachunek walutowy',     nrb:'77 1020 1026 0000 1302 0745 2261', cr:4300.00,  db:0 },
+  ]},
+  { id:'usd', currency:'USD', accounts:[
+    { name:'Rachunek walutowy',     nrb:'93 1020 1026 0000 1502 0788 4410', cr:12680.00, db:-3945.60 },
+    { name:'Rachunek lokacyjny',    nrb:'08 1020 1026 0000 1602 0790 1185', cr:25000.00, db:-150.00 },
+  ]},
+];
+
+// najnowsze na górze; saldo liczone od salda otwarcia
+const opening = 223857.02;
+const txs = [
+  { date:'2026-10-24', title:'Przelew przychodzący', type:'Przelew na rachunek', amt:18450.00, ico:'HM',
+    rows:[['Z rachunku','29 1140 2004 0000 3502 7741 9921'],['Kontrahent','HURTOWNIA MAZUR SP. Z O.O., UL. PIOTRKOWSKA 120, 90-006 ŁÓDŹ'],['Tytuł','FV 2026/10/0187'],['Identyfikator transakcji','66810291190002541']] },
+  { date:'2026-10-23', title:'Opłata za prowadzenie rachunku', type:'Opłata', amt:-150.00, ico:'fee',
+    rows:[['Identyfikator transakcji','66810291190002533']] },
+  { date:'2026-10-22', title:'Przelew z rachunku', type:'Przelew z rachunku', amt:-3345.82, ico:'GM',
+    rows:[['Na rachunek','33 1020 1026 0000 1002 0466 0702'],['Kontrahent','GERONIMO MARTENS POLSKA, UL. A. MAJKOWSKIEGO 28 M. 5, 88-181 JAKSICE'],['Tytuł','FV 0912/10/2026 – usługi serwisowe'],['Identyfikator transakcji','66810291190002518']] },
+  { date:'2026-10-21', title:'Przelew do ZUS', type:'Przelew podatkowy', amt:-2860.40, ico:'ZU',
+    rows:[['Na rachunek','60 6000 0002 6000 0000 1234 5678'],['Kontrahent','ZAKŁAD UBEZPIECZEŃ SPOŁECZNYCH'],['Tytuł','Składki za 09/2026'],['Identyfikator transakcji','66810291190002497']] },
+  { date:'2026-10-20', title:'Kapitalizacja odsetek', type:'Naliczenie odsetek', amt:64.82, ico:'pct',
+    rows:[['Identyfikator transakcji','66810291190002480']] },
+  { date:'2026-10-19', title:'Prowizja zbiorcza', type:'Obciążenie', amt:-100.00, ico:'pct',
+    rows:[['Identyfikator transakcji','66810291190002466']] },
+  { date:'2026-10-18', title:'Przelew przychodzący', type:'Przelew na rachunek', amt:12400.00, ico:'TK',
+    rows:[['Z rachunku','52 1050 1461 1000 0090 3311 0458'],['Kontrahent','TRANSKOM LOGISTYKA S.A., UL. ŻNIWNA 4, 94-250 ŁÓDŹ'],['Tytuł','Zwrot kaucji – umowa 14/2025'],['Identyfikator transakcji','66810291190002451']] },
+];
+
+/* ---------- Format ---------- */
+const fmt = n => {
+  const s = n < 0 ? '-' : '';
+  const [i, d] = Math.abs(n).toFixed(2).split('.');
+  return s + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + d;
+};
+const money = (n, c) => `${fmt(n)} ${c}`;
+const cls = n => n < 0 ? 'num neg' : 'num';
+
+/* ---------- Podsumowanie ---------- */
+const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>';
+document.getElementById('accCount').textContent = groups.reduce((a, g) => a + g.accounts.length, 0);
+const shortNrb = n => `${n.slice(0, 2)} … ${n.slice(-9)}`;
+const renderSumCards = prefix => groups.map(g => {
+  const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
+  const db = g.accounts.reduce((a, x) => a + x.db, 0);
+  return `
+  <article class="sum-card" data-card>
+    <button class="sum-toggle" aria-expanded="false" aria-controls="${prefix}-${g.id}">
+      <span class="sum-title">Rachunki ${g.currency} (${g.accounts.length}) <span class="chev-c" aria-hidden="true">${chev}</span></span>
+      <span class="totals">
+        <span><strong class="${cls(cr)}">${money(cr, g.currency)}</strong><span>Uznania razem</span></span>
+        <span><strong class="${cls(db)}">${money(db, g.currency)}</strong><span>Obciążenia razem</span></span>
+      </span>
+    </button>
+    <div class="collapse" id="${prefix}-${g.id}">
+      <div class="inner">
+        <table class="acc-table">
+          <thead><tr><th>Rachunki</th><th>Uznania</th><th>Obciążenia</th></tr></thead>
+          <tbody>${g.accounts.map(a => `
+            <tr>
+              <td><div class="acc-name">${a.name}</div>${prefix === 'q'
+                ? `<div class="acc-nrb num" title="${a.nrb}"><span aria-hidden="true">${shortNrb(a.nrb)}</span><span class="sr-only">${a.nrb}</span></div>`
+                : `<div class="acc-nrb num">${a.nrb}</div>`}</td>
+              <td data-l="Uznania" class="${cls(a.cr)}">${money(a.cr, g.currency)}</td>
+              <td data-l="Obciążenia" class="${cls(a.db)}">${money(a.db, g.currency)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>`;
+}).join('');
+document.getElementById('sumGrid').innerHTML = renderSumCards('p');
+
+const bindCards = () => document.querySelectorAll('[data-card]').forEach(card => {
+  const btn = card.querySelector('.sum-toggle');
+  const panel = card.querySelector('.collapse');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open);
+    card.classList.toggle('expanded', open);
+    panel.classList.toggle('open', open);
+  });
+});
+
+/* ---------- Koncept 2: panel ---------- */
+const accTotal = groups.reduce((a, g) => a + g.accounts.length, 0);
+document.getElementById('spCount').textContent = accTotal;
+document.getElementById('subCount').textContent = accTotal;
+const panelTables = groups.map(g => {
+  const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
+  const db = g.accounts.reduce((a, x) => a + x.db, 0);
+  return `
+  <section class="pcard" aria-label="Rachunki ${g.currency}">
+    <div class="prow head">
+      <div class="who gname">Rachunki ${g.currency} (${g.accounts.length})</div>
+      <div class="v"><small>Uznania razem</small><strong class="${cls(cr)}">${money(cr, g.currency)}</strong></div>
+      <div class="v"><small>Obciążenia razem</small><strong class="${cls(db)}">${money(db, g.currency)}</strong></div>
+    </div>
+    ${g.accounts.map(a => `
+    <div class="prow acc">
+      <div class="who"><div class="n">${a.name}</div><div class="nrb num" title="${a.nrb}"><span class="nrb-full">${a.nrb}</span><span class="nrb-short" aria-hidden="true">${shortNrb(a.nrb)}</span></div></div>
+      <div class="v ${cls(a.cr)}" data-l="Uznania">${money(a.cr, g.currency)}</div>
+      <div class="v ${cls(a.db)}" data-l="Obciążenia">${money(a.db, g.currency)}</div>
+    </div>`).join('')}
+  </section>`;
+}).join('');
+document.getElementById('spBody').innerHTML = `<div class="sp-stack sp-tables">${panelTables}</div><div class="sp-stack sp-cards">${renderSumCards('q')}</div><div class="sp-list"></div>`;
+bindCards();
+
+
+/* ---------- Koncept 5: prosta lista na siatce ---------- */
+document.querySelector('.sp-list').innerHTML = `
+  <table class="slist">
+    <thead><tr><th scope="col">Rachunek</th><th scope="col">Uznania</th><th scope="col">Obciążenia</th></tr></thead>
+    ${groups.map(g => {
+      const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
+      const db = g.accounts.reduce((a, x) => a + x.db, 0);
+      return `<tbody>
+        <tr class="g-row"><th scope="rowgroup">Rachunki ${g.currency} (${g.accounts.length})</th>
+          <td class="${cls(cr)}">${money(cr, g.currency)}</td><td class="${cls(db)}">${money(db, g.currency)}</td></tr>
+        ${g.accounts.map(a => `<tr class="a-row">
+          <th scope="row"><span class="a-name">${a.name}</span><span class="a-nrb num" title="${a.nrb}"><span class="nrb-full">${a.nrb}</span><span class="nrb-short" aria-hidden="true">${shortNrb(a.nrb)}</span></span></th>
+          <td class="${cls(a.cr)}">${money(a.cr, g.currency)}</td><td class="${cls(a.db)}">${money(a.db, g.currency)}</td></tr>`).join('')}
+      </tbody>`;
+    }).join('')}
+  </table>`;
+
+/* ---------- Pokaż / ukryj podsumowanie ---------- */
+const sumBtn = document.getElementById('sumToggle');
+const summary = document.getElementById('summary');
+const panel = document.getElementById('sidePanel');
+let concept = 1;
+try { const m = location.hash.match(/^#k([1-5])$/); if (m) concept = +m[1]; } catch (e) {}
+
+function setSummary(open, {returnFocus = false, pointer = false} = {}) {
+  sumBtn.setAttribute('aria-expanded', open);
+  document.getElementById('sumLabel').textContent = open ? 'Ukryj podsumowanie' : 'Pokaż podsumowanie';
+  const inline = concept === 1;
+  summary.classList.toggle('open', open && inline);
+  panel.classList.toggle('open', open && !inline);
+  document.body.classList.toggle('panel-open', open && !inline);
+  if (open && !inline) setTimeout(() => document.getElementById('spH').focus({preventScroll:true}), 50);
+  if (!open && returnFocus) {
+    // po zamknięciu myszą fokus wraca na przycisk bez obwódki; obwódka tylko przy obsłudze klawiaturą
+    sumBtn.classList.toggle('no-ring', pointer);
+    sumBtn.focus();
+  }
+}
+function setConcept(c) {
+  setSummary(false);
+  concept = c;
+  document.body.classList.toggle('k3', c === 3 || c === 4);
+  document.body.classList.toggle('k4', c === 4);
+  document.body.classList.toggle('k5', c === 5);
+  if (c === 3 || c === 4) { panel.setAttribute('role', 'region'); panel.removeAttribute('aria-modal'); }
+  else { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); }
+  sumBtn.setAttribute('aria-controls', c === 1 ? 'summary' : 'sidePanel');
+  document.querySelectorAll('[data-concept]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.concept === c));
+  try { history.replaceState(null, '', '#k' + c); } catch (e) { /* podgląd w sandboxie – adres się nie zmienia */ }
+}
+sumBtn.addEventListener('click', () => setSummary(sumBtn.getAttribute('aria-expanded') !== 'true'));
+sumBtn.addEventListener('blur', () => sumBtn.classList.remove('no-ring'));
+sumBtn.addEventListener('keydown', () => sumBtn.classList.remove('no-ring'));
+document.getElementById('spClose').addEventListener('click', e => setSummary(false, {returnFocus:true, pointer: e.detail > 0}));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && panel.classList.contains('open')) setSummary(false, {returnFocus:true});
+});
+document.querySelectorAll('[data-concept]').forEach(b => b.addEventListener('click', () => setConcept(+b.dataset.concept)));
+document.body.classList.add('no-anim');
+setConcept(concept);
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
+
+/* ---------- Tabela transakcji ---------- */
+const icons = {
+  fee:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  pct:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg>',
+};
+let bal = opening;
+const balances = txs.slice().reverse().map(t => (bal += t.amt)).reverse();
+document.getElementById('cnt').textContent = `${txs.length} z ${txs.length}`;
+document.getElementById('txBody').innerHTML = txs.map((t, i) => `
+  <tr>
+    <td class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz operację"></span></td>
+    <td class="c-date num"><div>${t.date}</div><div>${t.date}</div></td>
+    <td class="c-ico"><span class="tico">${icons[t.ico] || t.ico}</span></td>
+    <td class="c-info">
+      <div class="ttitle">${t.title}</div>
+      <dl class="dl">${t.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    </td>
+    <td class="c-type">${t.type}</td>
+    <td class="c-amt ${cls(t.amt)}">${money(t.amt, 'PLN')}</td>
+    <td class="c-bal num"><b>${money(balances[i], 'PLN')}</b></td>
+    <td class="c-menu"><span class="kebab"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></td>
+  </tr>`).join('');
+
+/* ---------- Nawigacja mobilna ---------- */
+const hb = document.getElementById('hamburger');
+const toggleNav = force => {
+  const open = force ?? !document.body.classList.contains('nav-open');
+  document.body.classList.toggle('nav-open', open);
+  hb.setAttribute('aria-expanded', open);
+};
+hb.addEventListener('click', () => toggleNav());
+document.getElementById('backdrop').addEventListener('click', () => { toggleNav(false); if (panel.classList.contains('open')) setSummary(false, {returnFocus:true, pointer:true}); });
+
+/* ---------- Cień przy przypiętej kolumnie akcji ---------- */
+const txWrap = document.querySelector('.tx-wrap');
+const updOverflow = () => txWrap.classList.toggle('overflow', txWrap.scrollLeft + txWrap.clientWidth < txWrap.scrollWidth - 1);
+txWrap.addEventListener('scroll', updOverflow, {passive:true});
+new ResizeObserver(updOverflow).observe(txWrap);
+</script>
+</body>
+</html>
