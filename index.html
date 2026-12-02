@@ -73,7 +73,7 @@
   /* ---------- Collapse (grid-rows trick) ---------- */
   .collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms ease-in-out, opacity 200ms ease-out;opacity:0}
   .collapse.open{grid-template-rows:1fr;opacity:1}
-  .collapse > .inner{overflow:hidden;min-height:0}
+  .collapse > .inner{overflow:hidden;overflow:clip;min-height:0}
   .collapse:not(.open) > .inner{visibility:hidden;transition:visibility 0s 300ms}
 
   /* ---------- Summary ---------- */
@@ -154,7 +154,7 @@
   .prow.acc .v{font-size:12px}
   @container (max-width:420px){
     /* koncept 2 */
-    body:not(.k3) .prow{grid-template-columns:1fr 1fr}
+    body:not(.k3) .prow{grid-template-columns:repeat(var(--mc,2),1fr)}
     body:not(.k3) .prow .who{grid-column:1/-1;margin-bottom:2px}
     body:not(.k3) .prow .v{text-align:left}
   }
@@ -173,14 +173,14 @@
     body.k3 .sp-head p{font-size:13px}
     body.k3 .sp-close{align-self:flex-start;margin-top:1px}
   }
-  .pcard{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content}
+  .pcard{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--mc,2),max-content)}
   .prow.acc .nrb{white-space:nowrap}
   .prow{grid-column:1/-1;grid-template-columns:subgrid;gap:2px 24px;padding:10px 16px;align-items:end}
   .prow.head{padding:12px 16px}
   /* Koncept 2: szerszy panel, układ kolumnowy jak na makiecie */
   body:not(.k3){--pw:clamp(600px,40vw,760px)}
   @container (max-width:380px){
-    body.k3 .prow{grid-template-columns:1fr 1fr}
+    body.k3 .prow{grid-template-columns:repeat(var(--mc,2),1fr)}
     body.k3 .prow .who{grid-column:1/-1;margin-bottom:2px}
     body.k3 .prow .v{text-align:left}
   }
@@ -196,7 +196,6 @@
 
   /* ---------- Koncept 4: panel jak w k3, w środku rozwijane karty ---------- */
   .sp-stack{display:flex;flex-direction:column;gap:16px}
-  body.k4 .sp-tables, body:not(.k4) .sp-cards{display:none}
   .sp-cards .sum-card{flex:none}
   .sp-cards .sum-toggle{padding:16px}
   .sp-cards .sum-title{margin-bottom:10px}
@@ -205,7 +204,7 @@
   .sp-cards .acc-nrb{white-space:normal}
   .sp-cards .acc-table td:not(:first-child){white-space:nowrap}
   @container (max-width:360px){
-    .sp-cards .acc-table thead tr, .sp-cards .acc-table tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:0 16px}
+    .sp-cards .acc-table thead tr, .sp-cards .acc-table tbody tr{display:grid;grid-template-columns:repeat(var(--mc,2),1fr);column-gap:12px;padding:0 16px}
     .sp-cards .acc-table thead th:first-child{display:none}
     .sp-cards .acc-table th, .sp-cards .acc-table td{padding:0 !important;text-align:left !important;border:0 !important}
     .sp-cards .acc-table thead tr{padding-top:8px;padding-bottom:8px;background:var(--head)}
@@ -220,28 +219,28 @@
 
   /* Panel podsumowania: bez szarości – drugorzędny tekst w kolorze podstawowym */
   .side-panel .sp-head p,
-  .side-panel .prow.head .v small,
-  .side-panel .prow.acc .nrb,
-  .side-panel .totals span,
-  .side-panel .acc-nrb{color:var(--text)}
+  .sumctx .prow.head .v small,
+  .sumctx .prow.acc .nrb,
+  .sumctx .totals span,
+  .sumctx .acc-nrb{color:var(--text)}
   /* Grubości fontów w panelu wg makiet */
   .side-panel .sp-head h2{font-weight:500}
-  .side-panel .prow.head .gname{font-weight:500}
-  .side-panel .prow.head .v small{font-weight:400}
-  .side-panel .prow.head .v strong{font-weight:600}
-  .side-panel .prow.acc .n{font-weight:400}
-  .side-panel .prow.acc .nrb{font-size:12px;font-weight:600}
-  .side-panel .prow.acc .v{font-weight:600}
-  .side-panel .sp-cards .sum-title{font-weight:500}
-  .side-panel .sp-cards .totals strong{font-weight:600}
-  .side-panel .sp-cards .acc-name{font-weight:400}
-  .side-panel .sp-cards .acc-table td:not(:first-child){font-weight:600}
+  .sumctx .prow.head .gname{font-weight:500}
+  .sumctx .prow.head .v small{font-weight:400}
+  .sumctx .prow.head .v strong{font-weight:600}
+  .sumctx .prow.acc .n{font-weight:400}
+  .sumctx .prow.acc .nrb{font-size:12px;font-weight:600}
+  .sumctx .prow.acc .v{font-weight:600}
+  .sumctx .sum-title{font-weight:500}
+  .sumctx .totals strong{font-weight:600}
+  .sumctx .acc-name{font-weight:400}
+  .sumctx .acc-table td:not(:first-child){font-weight:600}
   /* Odstępy między etykietą a wartością w panelu (+4 px) */
-  .side-panel .prow.head .v small{margin-bottom:4px}
-  .side-panel .prow.acc .nrb{margin-top:4px}
-  .side-panel .prow .who{margin-bottom:0}
-  .side-panel .sp-cards .totals strong{margin-bottom:4px}
-  .side-panel .sp-cards .acc-nrb{margin-top:4px}
+  .sumctx .prow.head .v small{margin-bottom:4px}
+  .sumctx .prow.acc .nrb{margin-top:4px}
+  .sumctx .prow .who{margin-bottom:0}
+  .sumctx .totals strong{margin-bottom:4px}
+  .sumctx .acc-nrb{margin-top:4px}
   /* Koncept 3: skrócony numer rachunku */
   .nrb-short{display:none}
   body.k3 .nrb-short{display:inline}
@@ -249,9 +248,8 @@
   body.k3 .prow{column-gap:16px}
 
   /* ---------- Koncept 5: lista na siatce ---------- */
-  .sp-list{display:none}
-  body.k5 .sp-list{display:block}
-  body.k5 .sp-tables{display:none}
+  /* Forma podsumowania: karty / karty tabelaryczne / tabela */
+  body:not(.f-cards) .f-cards-box, body:not(.f-ptab) .f-ptab-box, body:not(.f-list) .f-list-box, body:not(.f-drill) .f-drill-box{display:none !important}
   .sp-list .slist td{width:140px}
   .sp-list .slist .a-name{display:block;min-width:0;margin:0 0 4px}
   /* Styl spójny z tabelą transakcji na stronie */
@@ -264,7 +262,7 @@
   .sp-list .slist .a-nrb{font-size:12px}
   @media (max-width:720px){
     .sp-list .slist, .sp-list .slist thead, .sp-list .slist tbody{display:block}
-    .sp-list .slist tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:4px;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .sp-list .slist tr{display:grid;grid-template-columns:repeat(var(--mc,2),1fr);column-gap:12px;row-gap:4px;padding:12px 16px;border-bottom:1px solid var(--border)}
     .sp-list .slist th, .sp-list .slist td{display:block;width:auto;padding:0 !important;border:0 !important;text-align:left !important}
     .sp-list .slist tr > th:first-child{grid-column:1/-1}
     .sp-list .slist thead tr{background:var(--head)}
@@ -333,8 +331,9 @@
     .meta-actions{flex:none;margin-left:auto;width:auto}
     @container main (max-width:860px){
       .fbtn-opt{display:none}
-      .meta-info{flex-direction:column;align-items:flex-start}
-      .meta-info .divider{display:none}
+      .meta{flex-wrap:wrap !important;row-gap:12px}
+      .meta-info{flex:1 1 100%}
+      .meta-actions{width:100%;margin-left:0 !important}
     }
   }
   /* Koncept 3: węższe boczne paddingi w panelu */
@@ -386,7 +385,7 @@
     .totals span{font-size:12px}
     /* account table -> stacked */
     .acc-table thead{display:none}
-    .acc-table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 18px}
+    .acc-table tr{display:grid;grid-template-columns:repeat(var(--mc,2),1fr);gap:6px 12px;padding:12px 18px}
     .acc-table tr + tr{border-top:1px solid #F0F1F4}
     .acc-table td{padding:0;border:0 !important;text-align:left !important}
     .acc-table td:first-child{grid-column:1/-1}
@@ -423,6 +422,585 @@
   body:not(.k3).panel-open .backdrop{display:block;position:fixed;inset:0;z-index:45;background:rgba(10,15,40,.4);animation:scrimIn 200ms ease-out}
   @keyframes scrimIn{from{opacity:0}to{opacity:1}}
   .proto-switch{z-index:80}
+
+  /* =====================================================================
+     Widoki: Historia rachunków / Transakcje i paczki, dużo danych
+     ===================================================================== */
+  /* Kwoty wielowalutowe (linia na walutę, linia VAT) */
+  .mlines{display:block}
+  .ln{display:block;white-space:nowrap}
+  .ln + .ln{margin-top:2px}
+  .ln.vat{font-weight:400 !important;font-size:11px;white-space:normal}
+  .ln.neg{color:var(--neg) !important}
+  .totals .mlines, .totals .ln{font-size:inherit;color:inherit}
+  .totals .ln.vat{font-size:11px}
+  .totals .tl{display:block;font-size:12px;color:var(--muted)}
+  .sumctx .totals .tl{color:var(--text)}
+  body.v-tx .totals .tl{margin-bottom:4px}
+  .totals .tcol strong{display:block}
+
+  /* Nagłówek strony, przyciski drugorzędne */
+  .ph-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .ph-row h1{margin:0}
+  .btn-sec{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--border);border-radius:6px;font-size:14px;color:var(--navy);background:#fff;white-space:nowrap}
+  .btn-sec:hover{background:var(--head)}
+
+  /* Chipy, separator, przełącznik */
+  .chips{flex-wrap:wrap;align-items:center}
+  .chip-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+  .switch{display:inline-flex;align-items:center;gap:10px;margin-left:12px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .switch input{position:absolute;opacity:0;width:1px;height:1px}
+  .sw{width:36px;height:20px;border-radius:10px;background:#B9BFCC;position:relative;transition:background 150ms ease-in-out;flex:none}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform 200ms ease-in-out}
+  .switch input:checked + .sw{background:var(--navy)}
+  .switch input:checked + .sw::after{transform:translateX(16px)}
+  .switch input:focus-visible + .sw{outline:2px solid var(--link);outline-offset:2px}
+
+  /* Tagi aktywnych filtrów */
+  .ftag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 3px 0 8px;border-radius:4px;background:var(--sel);color:var(--text);font-size:12px;white-space:nowrap}
+  .ftag b{font-weight:600}
+  .ftag button{display:grid;place-items:center;width:18px;height:18px;border-radius:3px;color:var(--navy)}
+  .ftag button:hover{background:rgba(19,40,122,.1)}
+
+  /* Tabela transakcji – widok Transakcje i paczki */
+  body.v-tx .tx{min-width:1180px}
+  body.v-tx .tx .c-date{width:110px}
+  .tx .c-exp{width:36px;padding-left:0;padding-right:0}
+  body.v-tx .tx .c-amt{width:150px}
+  body.v-tx .tx .c-type{width:200px;display:table-cell}
+  .tx .c-wl{width:170px}
+  .tx .c-amt b{font-weight:600}
+  .tx .c-amt .sub{font-size:12px;margin-top:2px;white-space:nowrap}
+  .st{display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;background:#9AA1B0;flex:none}
+  .st-wait::before{background:#D9822B}
+  .st-sign::before{background:#2F6FED}
+  .st-done::before{background:#1E8E3E}
+  .st-none::before{background:#B9BFCC}
+  .c-wl .st{margin-top:0}
+  .exp-btn{width:28px;height:28px;display:grid;place-items:center;color:var(--navy);border-radius:50%;margin-top:-4px}
+  .exp-btn:hover{background:var(--head)}
+  button.cb{padding:0;background:#fff;cursor:pointer;vertical-align:middle}
+  .cb[aria-checked="true"], .cb[aria-checked="mixed"]{background-color:var(--navy);border-color:var(--navy);background-position:center;background-repeat:no-repeat;background-size:14px}
+  .cb[aria-checked="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  .cb[aria-checked="mixed"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E")}
+  .tx tr.sel td{background:#F4F5F8}
+  .more{display:flex;justify-content:center;padding:24px 0 8px}
+  body:not(.v-tx) .more{display:none}
+
+  /* Podsumowanie: nagłówek z „Odśwież dane” */
+  .sum-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 14px}
+  .summary .sum-head h2{margin:0}
+  .refresh-btn svg{transition:transform 600ms ease-in-out}
+  .refresh-btn.spin svg{transform:rotate(360deg)}
+  .sum-head .refresh-btn, .sp-refresh{display:none}
+  body.v-tx .sum-head .refresh-btn{display:inline-flex}
+  body.v-tx .sp-refresh{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+  .sp-head-actions{display:flex;align-items:center;gap:8px;flex:none}
+
+  /* Koncept 1 / 4: karty */
+  body.v-tx .sum-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,600px),1fr))}
+  .acc-scroll{overflow-x:auto}
+  body.v-tx .acc-table td{vertical-align:top}
+  body.v-tx .acc-table th:not(:first-child), body.v-tx .acc-table td:not(:first-child){padding-left:12px;padding-right:16px}
+  body.v-tx .acc-table th{white-space:nowrap}
+  .acc-table td .ln:not(.vat){white-space:nowrap}
+
+  /* Koncepty 2 / 3: kolumny wyrównane do sum */
+  body.v-tx .prow{align-items:start}
+  body.v-tx:not(.k3){--pw:clamp(680px,50vw,900px)}
+  body.v-tx.k3{--pw:clamp(540px,38vw,780px)}
+  @container (max-width:600px){
+    body.v-tx .prow{grid-template-columns:repeat(var(--mc),minmax(0,1fr)) !important;column-gap:12px}
+    body.v-tx .prow .who{grid-column:1/-1;margin-bottom:6px}
+    body.v-tx .prow .v{text-align:left}
+    body.v-tx .prow.head .v-empty{display:block}
+    body.v-tx .prow.acc .v::before{content:attr(data-l);display:block;font-size:11px;font-weight:400;margin-bottom:2px}
+    body.v-tx .prow .ln{white-space:normal}
+  }
+  /* Karty w panelu, widok transakcji: pionowo dopiero przy bardzo wąskiej karcie */
+  @container (max-width:420px){
+    body.v-tx .sp-cards .acc-table thead tr, body.v-tx .sp-cards .acc-table tbody tr{display:grid;grid-template-columns:repeat(var(--mc),minmax(0,1fr));column-gap:12px;padding:0 16px}
+    body.v-tx .sp-cards .acc-table thead th:first-child{display:none}
+    body.v-tx .sp-cards .acc-table th, body.v-tx .sp-cards .acc-table td{padding:0 !important;text-align:left !important;border:0 !important;white-space:normal}
+    body.v-tx .sp-cards .acc-table thead tr{padding-top:8px;padding-bottom:8px;background:var(--head)}
+    body.v-tx .sp-cards .acc-table th{background:none}
+    body.v-tx .sp-cards .acc-table tbody tr{padding-top:10px;padding-bottom:10px}
+    body.v-tx .sp-cards .acc-table tbody tr + tr{border-top:1px solid #F0F1F4}
+    body.v-tx .sp-cards .acc-table td:first-child{grid-column:1/-1;margin-bottom:4px}
+    body.v-tx .sp-cards .acc-table .ln{white-space:normal}
+  }
+
+  /* Koncept 5: lista + stopka z liczbą transakcji */
+  .sp-list .slist td{vertical-align:top}
+  .sp-foot{display:none;border-top:1px solid var(--border);background:#fff;flex:none}
+  .foot-grid{display:grid;grid-template-columns:1fr repeat(2,max-content);gap:4px 24px;padding:14px 24px 16px;align-items:start}
+  .foot-grid .fl{display:block;font-size:12px;margin-bottom:4px}
+  .foot-grid .fv{text-align:right}
+  .foot-grid strong{display:block;font-weight:600;font-size:13px}
+  .foot-grid .fcount{font-size:20px}
+
+  body.v-tx .sp-list .slist td{width:auto;padding-left:16px}
+  body.v-tx .sp-list .slist th[scope="row"], body.v-tx .sp-list .slist .g-row th{min-width:150px}
+  body.v-tx .side-panel .nrb-short{display:inline}
+  body.v-tx .side-panel .nrb-full{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sp-list .slist .g-row th{vertical-align:top}
+  /* Pasek akcji grupowych */
+  :root{--nav-w:280px;--push-w:0px}
+  body.k3.panel-open{--push-w:var(--pw)}
+  .bulk{position:fixed;bottom:16px;left:calc(var(--nav-w) + (100vw - var(--nav-w) - var(--push-w)) / 2);transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:2px;padding:6px 8px 6px 18px;border-radius:12px;background:var(--link);color:#fff;box-shadow:0 8px 28px rgba(10,15,40,.25);white-space:nowrap;max-width:calc(100vw - 32px);overflow-x:auto;transition:left 300ms ease-in-out}
+  .bulk[hidden]{display:none}
+  .bulk-count{font-size:14px;padding-right:6px}
+  .bulk-count b{font-weight:700}
+  .bulk-sep{width:1px;height:20px;background:rgba(255,255,255,.35);margin:0 8px;flex:none}
+  .bulk-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#fff;font-size:13px;flex:none}
+  .bulk-btn:hover{background:rgba(255,255,255,.12)}
+  .bulk :focus-visible{outline-color:#fff}
+  body.bulk-on{padding-bottom:96px}
+
+  /* Panel prototypu (tylko na potrzeby testów) */
+  .proto{position:fixed;left:16px;bottom:16px;z-index:80;background:#14182B;color:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(10,15,40,.3);font-size:12px;max-width:calc(100vw - 32px)}
+  .proto-tgl{display:flex;align-items:center;gap:6px;width:100%;padding:10px 14px;color:#A3A9BF;font-weight:600;font-size:12px}
+  .proto-tgl svg{margin-left:auto;transition:transform 200ms ease-in-out}
+  .proto-body{display:grid;gap:8px;padding:0 10px 10px}
+  .pg{display:grid;grid-template-columns:58px auto;align-items:center;gap:8px}
+  .pg-l{color:#A3A9BF;padding-left:4px}
+  .seg{display:flex;gap:2px;padding:2px;background:rgba(255,255,255,.08);border-radius:999px;width:max-content}
+  .seg button{padding:6px 12px;border-radius:999px;color:#fff;font-weight:600;font-size:12px;white-space:nowrap;transition:background 150ms ease-in-out,color 150ms ease-in-out}
+  .seg button[aria-pressed="true"]{background:#fff;color:#14182B}
+  .proto :focus-visible{outline-color:#fff}
+  @media (max-width:1280px){ body.bulk-on .proto{bottom:76px} }
+  body.bulk-on.k3.panel-open .proto{bottom:76px}
+  body.k3.panel-open .bulk{max-width:calc(100vw - var(--nav-w) - var(--push-w) - 32px)}
+
+  @media (max-width:1100px){ :root{--nav-w:0px} }
+  @media (max-width:720px){
+    body.v-tx:not(.k3), body.v-tx.k3{--pw:100vw}
+    .ph-row h1{font-size:22px}
+    .switch{margin-left:0}
+    body.v-tx .tx{min-width:0}
+    body.v-tx .tx tr{grid-template-areas:"chk date amt" ". info info" ". type type" ". wl wl"}
+    body.v-tx .tx .c-type{grid-area:type}
+    body.v-tx .tx .c-wl{grid-area:wl}
+    body.v-tx .tx .c-exp{display:none}
+    body.v-tx .tx .c-amt{text-align:right}
+    .sum-head{flex-wrap:wrap}
+    .foot-grid{padding:12px 16px;gap:4px 16px}
+    .foot-grid .ln{white-space:normal}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-grid > div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+    .foot-grid .fv{text-align:left}
+    .sp-list .slist .ln{white-space:normal}
+    body.panel-open .proto{display:none}
+    .bulk{left:8px;right:8px;bottom:8px;transform:none;max-width:none;padding-left:14px}
+    body.v-tx .acc-table .ln{white-space:normal !important}
+    body.v-tx .acc-table td:not(:first-child){padding:0}
+    .proto{left:8px;bottom:8px}
+    body.bulk-on .proto{bottom:68px}
+    .pg{grid-template-columns:1fr}
+  }
+
+  /* Widok transakcji – karty (koncept 1 i 4) zgodnie ze szkicem */
+  body.v-tx .sum-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+  body.v-tx .totals{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  body.v-tx .totals .tcol{text-align:right}
+  body.v-tx .totals .tl{color:var(--text);font-size:12px;margin-bottom:6px}
+  body.v-tx .totals strong{font-size:14px;font-weight:600}
+  body.v-tx .totals .ln + .ln{margin-top:4px}
+  body.v-tx .totals .ln.vat{font-size:11px;margin-top:2px}
+  body.v-tx .acc-table th{padding-top:12px;padding-bottom:12px}
+  body.v-tx .acc-table td{padding-top:8px;padding-bottom:8px}
+  body.v-tx .acc-table tbody tr:first-child td{padding-top:14px}
+  body.v-tx .acc-table tbody tr:last-child td{padding-bottom:18px}
+  body.v-tx .acc-table tbody tr + tr td{border-top:0}
+  body.v-tx .acc-table th:not(:first-child), body.v-tx .acc-table td:not(:first-child){padding-left:8px;padding-right:0}
+  body.v-tx .acc-table th:last-child, body.v-tx .acc-table td:last-child{padding-right:16px}
+  body.v-tx .acc-table td:not(:first-child){font-weight:600}
+  body.v-tx .acc-table .ln + .ln{margin-top:4px}
+  body.v-tx .acc-name{font-weight:400}
+  body.v-tx .acc-nrb{color:var(--text);margin-top:4px}
+  body.v-tx #sumGrid .acc-nrb{white-space:normal}
+  body.v-tx .acc-table .ln.vat{white-space:nowrap}
+  body.v-tx .acc-table th:not(:first-child), body.v-tx .acc-table td:not(:first-child){padding-left:14px}
+  /* =====================================================================
+     Forma × miejsce podsumowania
+     ===================================================================== */
+  /* Karty: sumy wyrównane jak na szkicu – w obu widokach */
+  .totals{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .totals .tcol{text-align:right}
+  .totals .tl{color:var(--text);font-size:12px;margin-bottom:6px}
+  .totals strong{font-size:14px;font-weight:600}
+  .totals .ln + .ln{margin-top:4px}
+
+  /* Karty w panelu: tabela w 4 kolumnach, długie nazwy skracane wielokropkiem */
+  .sp-cards .acc-table td:first-child{width:28%;max-width:0}
+  .sp-cards .acc-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Karty tabelaryczne na stronie */
+  .in-ptab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px;align-items:start}
+  body.v-tx .in-ptab{grid-template-columns:repeat(auto-fill,minmax(min(100%,680px),1fr))}
+
+  /* Tabela: na stronie na całą szerokość */
+  .in-list .slist td{width:auto}
+  .in-list .slist th[scope="row"], .in-list .slist .g-row th{min-width:220px}
+  .in-list .slist .a-name{display:block;margin:0 0 4px}
+
+  /* Tabela w widoku transakcji: stopka z liczbą transakcji i sumami */
+  .slist tfoot td{padding:0 !important;vertical-align:top;border-top:1px solid var(--border)}
+  .slist .ft-l{background:var(--head);font-size:13px;font-weight:500;padding:10px 16px;white-space:nowrap;text-align:right}
+  .slist .ft-count .ft-l{text-align:left}
+  .slist .ft-v{padding:12px 16px 14px;text-align:right}
+  .slist .ft-v .ln{font-weight:600}
+  .slist .ft-count .ft-v{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+  .slist .fcount{font-size:24px;font-weight:600;line-height:1.2}
+  .slist .ft-refresh{font-size:13px}
+  .side-panel .slist tfoot td{position:sticky;bottom:0;background:#fff;z-index:1}
+  .slist .a-row td .ln:not(.vat){font-weight:600}
+  .side-panel .slist .ln.vat{white-space:normal}
+  body.v-tx .side-panel .sp-list .slist th, body.v-tx .side-panel .sp-list .slist td{padding-left:10px;padding-right:10px}
+  body.v-tx .side-panel .sp-list .slist th[scope="row"]{min-width:110px;padding-left:16px}
+  body.v-tx .side-panel .sp-list .slist .a-name{display:block}
+
+  .acc-nrb{white-space:normal}
+  .sp-cards .acc-table td:first-child{width:26%}
+  body.v-tx .sp-cards .acc-table .ln.vat{white-space:normal}
+  .side-panel .slist td{white-space:normal}
+  .side-panel .slist .ft-l{white-space:normal;min-height:56px;display:flex;align-items:flex-end;justify-content:flex-end}
+  .side-panel .slist .ft-count .ft-l{justify-content:flex-start}
+  body.f-list .side-panel .sp-body{padding-bottom:0}
+  .side-panel .slist .ln{white-space:normal}
+  body.v-tx .side-panel .sp-list .slist th, body.v-tx .side-panel .sp-list .slist td{padding-left:8px;padding-right:8px}
+  body.v-tx .side-panel .sp-list .slist th[scope="row"]{min-width:100px;padding-left:12px}
+  body.v-tx .side-panel .sp-list .slist .ft-l, body.v-tx .side-panel .sp-list .slist .ft-v{padding-left:8px;padding-right:8px}
+  body.v-tx .side-panel .sp-list .slist .ft-count .ft-l, body.v-tx .side-panel .sp-list .slist .ft-count .ft-v{padding-left:12px}
+  /* Pasek „Oglądasz…” z tagami filtrów – bez nachodzenia przy wąskiej treści */
+  .meta-info > span:first-child{white-space:nowrap;flex:none}
+  .ftag{max-width:100%;height:auto;min-height:24px;white-space:normal}
+  /* Panel prototypu – zawsze rozwinięty */
+  .proto-tgl{cursor:default}
+  @media (max-width:720px){
+    .pg{grid-template-columns:52px minmax(0,1fr)}
+    .seg{overflow-x:auto;max-width:100%;scrollbar-width:none}
+    .proto{right:8px}
+    .sp-list .slist tfoot{display:block}
+    .sp-list .slist tfoot tr{display:grid;grid-template-columns:repeat(var(--mc,2),minmax(0,1fr));padding:0;border:0}
+    .sp-list .slist tfoot td{display:block}
+    .sp-list .slist tfoot .ft-count{grid-column:1/-1}
+    .sp-list .slist .ft-l{text-align:left;white-space:normal}
+    .sp-list .slist .ft-v{text-align:left}
+    .side-panel .slist tfoot td{position:static}
+  }
+
+  /* ===== Poprawki z komentarzy ===== */
+  /* Chipy: grupy zawijają się w całości, przełącznik grupowania w nowej linii */
+  .chip-g{display:flex;flex-wrap:wrap;gap:8px}
+  .chips.wrapped .chip-sep{display:none}
+  .chips.wrapped .switch{flex-basis:100%;margin-left:0}
+
+  /* Tabela w panelu – widok transakcji: wszystko w jednej linii, nazwa skracana */
+  body.v-tx .side-panel .sp-list .slist .ln{white-space:nowrap !important}
+  body.v-tx .side-panel .sp-list .slist td{white-space:nowrap}
+  body.v-tx .side-panel .sp-list .slist th[scope="row"]{width:30%;max-width:0;min-width:0}
+  body.v-tx .side-panel .sp-list .slist .a-name, body.v-tx .side-panel .sp-list .slist .a-nrb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-tx .side-panel .sp-list .slist thead th{white-space:nowrap}
+  body.v-tx .side-panel .sp-list .slist thead th:first-child{overflow:hidden;text-overflow:ellipsis;max-width:0}
+  body.v-tx.f-list .side-panel .sp-body{padding-left:16px;padding-right:16px}
+  body.v-tx.f-list.k3{--pw:clamp(600px,40vw,820px)}
+
+  .side-panel .slist .ln:not(.vat){white-space:nowrap}
+  .side-panel .sp-list .slist td{width:auto}
+  .tsearch{min-width:160px}
+  /* Stopka panelu: liczba transakcji i sumy – stała, jak nagłówek panelu */
+  .sp-foot{display:none;flex:none;border-top:1px solid var(--border);background:#fff;grid-template-columns:auto auto auto;padding-right:16px}
+  body.f-list .side-panel .sp-foot{display:grid}
+  .sp-foot .pf-l{background:var(--head);font-size:12px;font-weight:500;padding:10px 8px;white-space:nowrap}
+  .sp-foot .pf-l:first-child{padding-left:12px}
+  .sp-foot .pf-v{padding:10px 8px 14px;font-size:12px}
+  .sp-foot .pf-v:nth-child(4){padding-left:12px}
+  .sp-foot .pf-r{text-align:right}
+  .sp-foot .pf-v .ln{font-weight:600;white-space:nowrap}
+  .sp-foot .pf-v .ln.vat{font-weight:400;font-size:11px}
+  .sp-foot .fcount{font-size:22px;font-weight:600;line-height:1.2}
+
+  /* Tabela z grupami: nagłówek i wiersz sum grupy przypięte podczas przewijania */
+  .sp-list .slist thead th{position:sticky;top:0;z-index:3}
+  .sp-list .slist .g-row th, .sp-list .slist .g-row td{position:sticky;top:var(--th-h,40px);z-index:2;background:#fff}
+  .summary .sp-list .slist thead th{top:72px}
+  .summary .sp-list .slist .g-row th, .summary .sp-list .slist .g-row td{top:calc(72px + var(--th-h,40px))}
+  body.f-list .side-panel .sp-body{padding-top:0}
+  body.f-list .side-panel .sp-list{padding-top:20px}
+
+  @media (max-width:720px){
+    .sp-foot{grid-template-columns:1fr 1fr !important;padding:0 !important}
+    .sp-foot > *{order:2}
+    .sp-foot .pf-l:first-child{order:0;grid-column:1/-1}
+    .sp-foot .pf-v:nth-child(4){order:1;grid-column:1/-1;padding-top:8px;padding-bottom:8px}
+    .sp-foot .pf-r{text-align:left}
+    .sp-foot .pf-l, .sp-foot .pf-v{padding-left:16px !important}
+    .sp-list .slist thead th, .sp-list .slist .g-row th, .sp-list .slist .g-row td{position:static}
+    body.v-tx .side-panel .sp-list .slist .ln, body.v-tx .side-panel .sp-list .slist td{white-space:normal !important}
+    body.v-tx .side-panel .sp-list .slist th[scope="row"]{width:auto;max-width:none}
+    body.v-tx .side-panel .sp-list .slist .a-name, body.v-tx .side-panel .sp-list .slist .a-nrb{white-space:normal}
+  }
+
+  /* ===== Poprawki z komentarzy (2) ===== */
+  .sumctx .sum-title{font-weight:600}
+  .sumctx .prow.head .gname{font-size:15px;font-weight:600}
+  /* Karty na stronie: numer rachunku skracany, pierwszeństwo dla kwot */
+  #sumGrid .acc-table td:first-child{width:34%;max-width:0}
+  #sumGrid .acc-name, #sumGrid .acc-nrb{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}
+  #sumGrid .acc-table td:not(:first-child){white-space:nowrap}
+  /* Chipy: wyraźne odstępy między grupami */
+  .chips{column-gap:8px}
+  .chip-sep{margin:0 12px}
+  .switch{margin-left:24px}
+  /* Pasek „Oglądasz…”: mniejsze odstępy */
+  .meta-info{gap:6px 8px}
+  .meta-info > span:first-child{margin-right:4px}
+  /* Karty tabelaryczne: pełny numer rachunku, gdy jest miejsce */
+  @container (min-width:520px){
+    body:not(.v-tx) .pcard .nrb-short{display:none !important}
+    body:not(.v-tx) .pcard .nrb-full{position:static !important;width:auto !important;height:auto !important;overflow:visible !important;clip:auto !important}
+  }
+  @container (min-width:700px){
+    body.v-tx .pcard .nrb-short{display:none !important}
+    body.v-tx .pcard .nrb-full{position:static !important;width:auto !important;height:auto !important;overflow:visible !important;clip:auto !important}
+  }
+  /* Stopka panelu: szary pas na całą szerokość */
+  .sp-foot{padding:0 !important;grid-template-rows:auto auto}
+  .sp-foot .pf-band{grid-column:1/-1;grid-row:1;background:var(--head)}
+  .sp-foot .pf-l{grid-row:1;background:none;padding-left:8px}
+  .sp-foot .pf-v{grid-row:2}
+  .sp-foot .pf-l:nth-child(2), .sp-foot .pf-count{padding-left:12px !important}
+  @media (max-width:720px){
+    .sp-foot{grid-template-columns:1fr !important;grid-template-rows:none}
+    .sp-foot .pf-band{display:none}
+    .sp-foot > *{grid-column:1 !important;grid-row:auto !important;order:var(--o) !important}
+    .sp-foot .pf-l{background:var(--head);text-align:left}
+    .sp-foot .pf-v{text-align:left}
+  }
+
+  /* ===== Poprawki z komentarzy (3) ===== */
+  #spSub{display:none}
+  /* Karty: nagłówek karty przypięty podczas przewijania jej zawartości */
+  .sum-card{overflow:clip}
+  .sum-card .sum-toggle{position:sticky;top:0;z-index:2;background:#fff}
+  .summary .sum-card .sum-toggle{top:72px}
+  .sum-card.expanded .sum-toggle{box-shadow:0 1px 0 var(--border)}
+  /* Karty bez poziomego przewijania: stałe szerokości kolumn */
+  .acc-scroll{overflow-x:visible}
+  .acc-table{table-layout:fixed}
+  .acc-table th:first-child{width:34%}
+  .sp-cards .acc-table th:first-child{width:28%}
+  body.v-tx .acc-table th:first-child{width:28%}
+  body.v-tx .sp-cards .acc-table th:first-child{width:22%}
+  body.v-tx .sp-cards .acc-table th:not(:first-child), body.v-tx .sp-cards .acc-table td:not(:first-child){padding-left:8px}
+  .acc-table td:not(:first-child) .ln.vat{letter-spacing:-.1px}
+  .acc-table th{overflow:hidden;text-overflow:ellipsis}
+  .acc-table td:not(:first-child) .ln{white-space:normal !important}
+  .acc-table td:first-child{max-width:none}
+  .acc-name, .acc-nrb{white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:720px){
+    .acc-table{table-layout:auto}
+    .acc-table td:not(:first-child){white-space:normal !important}
+  }
+
+  /* ===== Karty + szczegóły ===== */
+  .drill-card .sum-toggle{position:static;cursor:pointer}
+  .drill-card:hover{box-shadow:0 2px 12px rgba(16,24,64,.08);border-color:#C9CEDA}
+  .drill-card .chev-c{transform:none !important}
+  .sp-stack.f-drill-box{display:flex}
+  .dscrim{display:none;position:fixed;inset:0;z-index:65;background:rgba(10,15,40,.4)}
+  body.detail-open .dscrim{display:block;animation:scrimIn 200ms ease-out}
+  .dsheet{--dw:clamp(600px,45vw,860px);position:fixed;top:0;right:0;bottom:0;width:var(--dw);z-index:70;background:#fff;display:flex;flex-direction:column;
+    border-left:1px solid var(--border);box-shadow:-8px 0 40px rgba(10,15,40,.18);transform:translateX(100%);visibility:hidden;transition:transform 300ms ease-in-out, visibility 0s 300ms}
+  .dsheet.open{transform:none;visibility:visible;transition:transform 300ms ease-out}
+  body.v-tx .dsheet{--dw:clamp(680px,50vw,900px)}
+  body.detail-open{overflow:hidden}
+  .dsheet .sp-head{padding:28px 24px 20px}
+  .dsheet .sp-head h2{font-size:20px;font-weight:500;margin:0 0 4px}
+  .dsheet .sp-head p{margin:0;font-size:14px;color:var(--text)}
+  #dTitle:focus{outline:none}
+  .dsheet .sp-body{overflow:auto;flex:1;padding:0 24px 24px}
+  .dlike .sp-list{padding-top:20px}
+  .dlike .slist td{width:auto;white-space:nowrap}
+  .dlike .slist .ln:not(.vat){white-space:nowrap}
+  .dlike .slist th[scope="row"]{width:28%;max-width:0}
+  .dlike .slist .a-name, .dlike .slist .a-nrb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dlike .slist .ln{white-space:nowrap !important}
+  .dlike .slist th, .dlike .slist td{padding-left:8px !important;padding-right:8px !important}
+  .dlike .slist th:first-child{padding-left:16px !important}
+  .dlike .slist th:last-child, .dlike .slist td:last-child{padding-right:16px !important}
+  .dlike .slist .a-name{display:block;margin:0 0 4px}
+  .dlike .slist .g-row th{font-weight:600}
+  /* Karty na mobile: sumy zawijają się, bez poziomego przewijania */
+  @media (max-width:720px){
+    .totals{flex-wrap:wrap;row-gap:12px}
+    .totals .tcol{flex:1 1 40%;min-width:0}
+    .totals .ln{white-space:normal !important}
+    .dsheet, body.v-tx .dsheet{--dw:100vw}
+    .dsheet .sp-head{padding:20px 16px 16px}
+    .dsheet .sp-body{padding:0 16px 16px}
+    .dlike .slist, .dlike .slist thead, .dlike .slist tbody{display:block}
+    .dlike .slist tr{display:grid;grid-template-columns:repeat(var(--mc,2),minmax(0,1fr));column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--border)}
+    .dlike .slist th, .dlike .slist td{display:block;padding:0 !important;border:0 !important;text-align:left !important;white-space:normal}
+    .dlike .slist tr > th:first-child{grid-column:1/-1;min-width:0}
+    .dlike .slist thead tr{background:var(--head);padding:10px 12px}
+    .dlike .slist thead th{background:none;position:static}
+    .dlike .slist thead th:first-child{display:none}
+    .dlike .slist .g-row th, .dlike .slist .g-row td{position:static}
+    .dlike .slist .ln{white-space:normal !important}
+  }
+  /* Karty: kolumny kwot mają szerokość treści (jedna linia), nazwa rachunku dostaje resztę i skraca się wielokropkiem */
+  @media (min-width:721px){
+    .acc-table{table-layout:auto}
+    .acc-table th:first-child, .acc-table td:first-child{width:100% !important;max-width:0}
+    .acc-table td:not(:first-child), .acc-table td:not(:first-child) .ln, .acc-table th:not(:first-child){white-space:nowrap !important}
+  }
+  body.v-tx.f-cards.k3{--pw:clamp(620px,40vw,820px)}
+  .acc-table td:first-child{min-width:96px}
+
+  /* ===== Poprawki z komentarzy (4) ===== */
+  /* Karty na stronie: dwie kolumny bez przypinania; pełna szerokość – nagłówek karty przypięty */
+  .summary .sum-card .sum-toggle{position:static}
+  body.cards-full #sumGrid, body.cards-full .f-drill-box.sum-grid{grid-template-columns:1fr}
+  body.v-tx #sumGrid > .sum-card, body.v-tx .f-drill-box.sum-grid > .sum-card{grid-column:1/-1}
+  /* Karty tabelaryczne: wiersz sum karty przypięty aż do kolejnej karty */
+  .pcard{overflow:clip}
+  .prow.head{position:sticky;top:0;z-index:2}
+  .summary .prow.head{top:72px}
+  .prow.head{box-shadow:0 1px 0 var(--border)}
+
+  /* Szczegóły w panelu (sheet rozpychający i nad treścią): podmiana treści + strzałka wstecz */
+  .sp-title{display:flex;align-items:flex-start;gap:8px;min-width:0}
+  .sp-back{display:none;width:36px;height:36px;margin:-4px 0 0 -8px;border-radius:50%;place-items:center;color:var(--navy);flex:none}
+  .sp-back:hover{background:var(--head)}
+  body.pdetail .sp-back{display:grid}
+  .sp-detail{display:none}
+  body.pdetail #spBody, body.pdetail #spFoot{display:none !important}
+  body.pdetail #spDetail{display:block;padding:0 24px 24px}
+  #spDetail .sp-list{padding-top:20px}
+  body.pdetail .sp-refresh{display:none !important}
+  @media (max-width:720px){ body.pdetail #spDetail{padding:0 16px 16px} }
+  .dlike .slist th[scope="row"]{min-width:120px}
+  .dlike .slist thead th:first-child{min-width:120px}
+  body.f-drill.k3{--pw:clamp(600px,40vw,820px)}
+  body.v-tx.f-drill.k3{--pw:clamp(660px,44vw,860px)}
+
+  /* ===== Poprawki z komentarzy (5) ===== */
+  /* Karty: nagłówek = tytuł + chevron, pod spodem sumy w kolumnach tabeli */
+  .sum-toggle{display:grid !important;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t c ." "s s s";align-items:center;column-gap:8px}
+  .sum-toggle .sum-title{grid-area:t;margin-bottom:12px}
+  .sum-toggle .chev-c{grid-area:c;margin-bottom:12px}
+  .sum-toggle .totals{grid-area:s}
+  .totals.aligned{display:grid !important;gap:0 !important;justify-content:start !important}
+  .totals.aligned .tcol{min-width:0;justify-self:end;width:max-content}
+  .totals.aligned .tl, .totals.aligned .ln{white-space:nowrap !important}
+  .totals.aligned .tcol{text-align:right}
+  /* Kolumny kwot w tabeli kart: więcej miejsca, nazwa rachunku węższa */
+  @media (min-width:721px){
+    .acc-table th:first-child, .acc-table td:first-child{width:auto !important;max-width:none}
+    .acc-table{table-layout:fixed}
+    .acc-table th:first-child{width:24% !important}
+    body:not(.v-tx) .acc-table th:first-child{width:34% !important}
+    .acc-table td:first-child{min-width:0}
+  }
+  /* Pełna szerokość: tytuł, sumy i chevron w jednej linii */
+  @media (min-width:721px){
+    body.cards-full .summary .sum-toggle{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t c" "s s";}
+    body.cards-full .summary .drill-card .sum-toggle{grid-template-columns:minmax(160px,1fr) auto 40px;grid-template-areas:"t s c";align-items:start}
+    body.cards-full .summary .drill-card .sum-title, body.cards-full .summary .drill-card .chev-c{margin-bottom:0}
+    body.cards-full .summary .drill-card .chev-c{justify-self:end}
+    body.cards-full .summary .drill-card .totals{display:grid;grid-template-columns:repeat(var(--mc),220px);gap:0 24px}
+    body.cards-full .summary .sum-card[data-card] .sum-toggle{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"s c";align-items:start}
+    body.cards-full .summary .sum-card[data-card] .sum-title{grid-area:s;align-self:start;margin:0;z-index:1;pointer-events:none}
+    body.cards-full .summary .sum-card[data-card] .chev-c{margin-bottom:0;justify-self:end}
+    body.cards-full .summary .sum-card[data-card] .totals{grid-area:s}
+    body.cards-full .summary .sum-card[data-card] .acc-table th:last-child, body.cards-full .summary .sum-card[data-card] .acc-table td:last-child{padding-right:60px !important}
+  }
+  /* Szczegóły: „Razem” jako stopka tabeli, przypięta do dołu */
+  .dlike .slist tfoot th, .dlike .slist tfoot td{position:sticky;bottom:0;z-index:2;background:var(--head);font-weight:600;padding-top:12px;padding-bottom:14px;border-top:1px solid var(--border);vertical-align:top}
+  .dlike .slist tfoot .ln{font-weight:600}
+  .dlike .slist tfoot .ln.vat{font-weight:400}
+  /* Przypięty nagłówek tabeli transakcji */
+  .tx-stick{position:sticky;top:72px;height:0;z-index:6}
+  .tx-stick-in{overflow:hidden;visibility:hidden}
+  .tx-stick.on .tx-stick-in{visibility:visible;box-shadow:0 1px 0 var(--border)}
+  .tx-clone{table-layout:fixed;min-width:0 !important}
+  .tx-clone thead th{white-space:normal}
+  @media (max-width:720px){
+    .tx-stick{display:none !important}
+    .dlike .slist tfoot tr{display:grid;grid-template-columns:repeat(var(--mc,2),minmax(0,1fr));column-gap:12px;row-gap:4px;padding:12px;background:var(--head)}
+    .dlike .slist tfoot th, .dlike .slist tfoot td{position:static;display:block;padding:0 !important;border:0 !important;text-align:left !important}
+    .dlike .slist tfoot tr > th:first-child{grid-column:1/-1}
+    .dlike .slist tfoot{position:sticky;bottom:0}
+  }
+  body.v-tx.f-cards.k3{--pw:clamp(700px,46vw,880px)}
+  body.v-tx.f-cards:not(.k3){--pw:clamp(720px,50vw,900px)}
+  @media (min-width:721px){ body.v-tx .sp-cards .acc-table th:first-child{width:20% !important} }
+  #spDetail, .dsheet .sp-body{padding-bottom:0 !important}
+  .dlike .slist tfoot th, .dlike .slist tfoot td{padding-top:12px !important;padding-bottom:16px !important;vertical-align:top !important}
+  .collapse{grid-template-columns:minmax(0,1fr)}
+  .collapse > .inner > .acc-scroll, .acc-table{width:100%}
+
+  /* Stopka sheetu szczegółów – jak stopka podsumowania transakcji */
+  .sp-foot.dfoot{display:none}
+  body.pdetail .side-panel #spDetailFoot, .dsheet .dfoot{display:grid}
+  .dsheet .dfoot{flex:none}
+  .dsheet .sp-body, #spDetail{padding-bottom:16px !important}
+  @media (max-width:720px){
+    .dlike .slist th[scope="row"]{max-width:none !important;width:auto !important;min-width:0 !important;padding:0 !important}
+    .dlike .slist .a-name, .dlike .slist .a-nrb{white-space:normal}
+    body.detail-open .proto, body.pdetail .proto{display:none}
+  }
+
+  /* ===== Poprawki z komentarzy (6) ===== */
+  /* Karty (dwie kolumny): tytuł z chevronem po lewej, sumy w tym samym wierszu */
+  .sum-hl{display:inline-flex;align-items:center;gap:8px;grid-area:t;margin-bottom:12px;justify-self:start}
+  .sum-hl .sum-title, .sum-hl .chev-c{margin:0 !important}
+  .sum-toggle{grid-template-areas:"t t t" "s s s"}
+  @media (min-width:721px){
+    body:not(.cards-full) .sum-card[data-card]:not(.hl-stack) .sum-toggle,
+    .side-panel .sum-card[data-card]:not(.hl-stack) .sum-toggle{grid-template-columns:minmax(0,1fr);grid-template-areas:"s"}
+    body:not(.cards-full) .sum-card[data-card]:not(.hl-stack) .sum-hl,
+    .side-panel .sum-card[data-card]:not(.hl-stack) .sum-hl{grid-area:s;align-self:start;margin:0;z-index:1;position:relative}
+    body.cards-full .summary .sum-card[data-card] .sum-hl{display:contents}
+    body.cards-full .summary .sum-card[data-card] .sum-hl .chev-c{grid-area:c;justify-self:end}
+  }
+  /* Stopka z sumami: domyślnie przypięta w sheecie; wariant „w tabeli” – nieprzypięta tfoot */
+  .side-panel .slist tfoot, .dlike .slist tfoot{display:none}
+  body.foot-table .side-panel .slist tfoot, body.foot-table .dlike .slist tfoot{display:table-footer-group}
+  body.foot-table .sp-foot{display:none !important}
+  body.foot-table .side-panel .slist tfoot td, body.foot-table .dlike .slist tfoot td{position:static !important;background:#fff}
+  .slist tfoot td{border-top:1px solid var(--border)}
+  /* Jednakowa typografia: nagłówek tabeli = etykiety stopki */
+  .sp-foot .pf-l, .slist .ft-l, .sp-list .slist thead th, .dlike .slist thead th{font-size:13px !important;font-weight:500 !important}
+  .slist .ft-v .ln{font-size:12px}
+  .slist .ft-v .ln.vat{font-size:11px}
+  @media (max-width:720px){
+    body.foot-table .side-panel .slist tfoot, body.foot-table .dlike .slist tfoot{display:block}
+  }
+  .pg[hidden]{display:none}
+  /* Karty w sheecie: nagłówek przypięty przy samej górze obszaru przewijania (bez szczeliny) */
+  /* Karty w sheecie: bez przypinania nagłówków */
+  .sum-card .sum-toggle{position:static !important;box-shadow:none !important}
+  /* Sheet rozpychający: tytuł karty nad sumami, nazwa rachunku nad kwotami */
+  @media (min-width:721px){
+    body.k3 .side-panel .sum-card[data-card] .sum-toggle{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"t" "s" !important}
+    body.k3 .side-panel .sum-card[data-card] .sum-hl{grid-area:t !important;margin-bottom:12px !important}
+    body.k3 .side-panel .acc-table, body.k3 .side-panel .acc-table thead, body.k3 .side-panel .acc-table tbody{display:block}
+    body.k3 .side-panel .acc-table tr{display:grid;grid-template-columns:repeat(var(--mc),minmax(0,1fr))}
+    body.k3 .side-panel .acc-table thead th:first-child{display:none}
+    body.k3 .side-panel .acc-table th, body.k3 .side-panel .acc-table td{width:auto !important;max-width:none !important;min-width:0 !important}
+    body.k3 .side-panel .acc-table td:first-child{grid-column:1/-1;padding-bottom:4px !important}
+    body.k3 .side-panel .acc-table tbody tr td:not(:first-child){padding-top:0 !important}
+    body.k3 .side-panel .acc-table tbody tr:first-child td:first-child{padding-top:14px !important}
+    body.k3 .side-panel .acc-table th:nth-child(2), body.k3 .side-panel .acc-table td:nth-child(2){padding-left:16px !important}
+    body.k3 .side-panel .acc-name, body.k3 .side-panel .acc-nrb{display:inline;white-space:normal !important}
+    body.k3 .side-panel .acc-nrb{margin-left:8px}
+    body.k3 .side-panel .acc-nrb [aria-hidden]{display:none}
+    body.k3 .side-panel .acc-nrb .sr-only{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+  }
   body.no-anim *{transition:none !important}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none !important;animation:none !important}
@@ -452,51 +1030,23 @@
 <div class="backdrop" id="backdrop"></div>
 
 <div class="shell">
-  <nav class="sidenav" aria-label="Nawigacja główna">
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/></svg>Zwiń nawigację</button>
-    <div class="nav-sep"></div>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Strona główna</button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Transakcje<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4M8 13h8"/></svg>Rachunki<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
-    <button class="nav-item nav-sub">Rachunki bieżące</button>
-    <button class="nav-item nav-sub active" aria-current="page">Historia</button>
-    <button class="nav-item nav-sub">Blokady</button>
-    <button class="nav-item nav-sub">Wyciągi i raporty</button>
-    <button class="nav-item nav-sub">Potwierdzanie sald na koniec roku</button>
-    <button class="nav-item nav-sub">Rachunki zamknięte</button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18"/></svg>Produkty<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M14 4H6v16h12V8z"/><path d="m11 15 6-6"/></svg>Wnioski</button>
-    <div class="nav-sep"></div>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Administracja<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ustawienia<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
-    <button class="nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>Starsza wersja serwisu</button>
-  </nav>
+  <nav class="sidenav" id="sideNav" aria-label="Nawigacja główna"></nav>
 
   <main class="main">
     <div class="content">
-      <h1>Historia</h1>
-      <p class="subtitle">Lista transakcji dla <span id="subCount">7</span> rachunków z godz. 8:44</p>
+      <div class="page-head" id="pageHead"></div>
 
       <div class="filters">
         <label class="tsearch">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input placeholder="Znajdź kontrahenta lub tytuł operacji" aria-label="Znajdź kontrahenta lub tytuł operacji">
+          <input id="tSearch" placeholder="" aria-label="">
         </label>
-        <div class="fscroll">
-          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Data</button>
-          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/></svg>Kwota</button>
-          <button class="fbtn fbtn-opt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4"/></svg>Rachunki</button>
-          <button class="fbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Wszystkie filtry</button>
-        </div>
+        <div class="fscroll" id="fBtns"></div>
       </div>
-      <div class="chips"><button class="chip">Uznania</button><button class="chip">Obciążenia</button></div>
+      <div class="chips" id="chips"></div>
 
       <div class="meta">
-        <div class="meta-info">
-          <span>Oglądasz <b id="cnt"></b></span>
-          <span class="divider"></span>
-          <span>Data operacji: <b>od 2026-10-18 do 2026-10-25</b></span>
-        </div>
+        <div class="meta-info" id="metaInfo"></div>
         <div class="meta-actions">
           <button class="link-btn" id="sumToggle" aria-expanded="false" aria-controls="summary">
             <span class="ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span>
@@ -509,53 +1059,79 @@
         </div>
       </div>
 
-      <section class="collapse summary" id="summary" aria-labelledby="sumH">
+      <section class="collapse summary sumctx" id="summary" aria-labelledby="sumH">
         <div class="inner">
-          <h2 id="sumH">Rachunki razem (<span id="accCount"></span>)</h2>
-          <div class="sum-grid" id="sumGrid"></div>
+          <div class="sum-head"><h2 id="sumH"></h2><button class="btn-sec refresh-btn" data-refresh><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M17 3v3h3"/></svg>Odśwież dane</button></div>
+          <div id="sumInline"></div>
         </div>
       </section>
 
       <div class="tx-wrap">
-        <table class="tx">
-          <thead>
-            <tr>
-              <th class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz wszystkie"></span></th>
-              <th class="c-date">Data operacji<br>Data waluty</th>
-              <th class="c-ico"><span class="sr-only">Ikona</span></th>
-              <th class="c-info">Dane operacji</th>
-              <th class="c-type">Typ operacji</th>
-              <th class="c-amt">Kwota</th>
-              <th class="c-bal">Saldo po operacji</th>
-              <th class="c-menu"><svg class="colset" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Ustawienia kolumn"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 4v16M15 4v16"/></svg></th>
-            </tr>
-          </thead>
+        <table class="tx" id="txTable">
+          <thead id="txHead"></thead>
           <tbody id="txBody"></tbody>
         </table>
       </div>
+      <div class="more" id="moreWrap"><button class="btn-sec">Pokaż więcej</button></div>
     </div>
   </main>
 
-  <aside class="side-panel" id="sidePanel" aria-labelledby="spH" role="region">
+  <aside class="side-panel sumctx" id="sidePanel" aria-labelledby="spH" role="region">
     <div class="sp-inner">
       <div class="sp-head">
-        <div><h2 id="spH" tabindex="-1">Podsumowanie</h2><p>Rachunki (<span id="spCount"></span>)</p></div>
-        <button class="sp-close" id="spClose" aria-label="Zamknij podsumowanie">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
+        <div class="sp-title"><button class="sp-back" id="spBack" aria-label="Wróć do podsumowania"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div><h2 id="spH" tabindex="-1">Podsumowanie</h2><p id="spSub"></p></div></div>
+        <div class="sp-head-actions">
+          <button class="link-btn sp-refresh refresh-btn" data-refresh><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M17 3v3h3"/></svg>Odśwież dane</button>
+          <button class="sp-close" id="spClose" aria-label="Zamknij podsumowanie">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
       </div>
       <div class="sp-body" id="spBody"></div>
+      <div class="sp-body sp-detail dlike" id="spDetail"><div class="sp-list" id="spDetailBody"></div></div>
+      <div class="sp-foot dfoot" id="spDetailFoot"></div>
+      <div class="sp-foot" id="spFoot"></div>
     </div>
   </aside>
 </div>
 
-<div class="proto-switch" role="group" aria-label="Przełącz koncept">
-  <span class="lbl">Prototyp</span>
-  <button data-concept="1" aria-pressed="true"><span class="ps-long">Koncept </span>1</button>
-  <button data-concept="2" aria-pressed="false"><span class="ps-long">Koncept </span>2</button>
-  <button data-concept="3" aria-pressed="false"><span class="ps-long">Koncept </span>3</button>
-  <button data-concept="4" aria-pressed="false"><span class="ps-long">Koncept </span>4</button>
-  <button data-concept="5" aria-pressed="false"><span class="ps-long">Koncept </span>5</button>
+<div class="dscrim" id="dScrim"></div>
+<aside class="dsheet dlike sumctx" id="dSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sp-head">
+    <div><h2 id="dTitle" tabindex="-1"></h2><p id="dSub"></p></div>
+    <div class="sp-head-actions">
+      <button class="sp-close" id="dClose" aria-label="Zamknij szczegóły"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="sp-body"><div class="sp-list" id="dBody"></div></div>
+  <div class="sp-foot dfoot" id="dFoot"></div>
+</aside>
+
+<div class="bulk" id="bulkBar" role="region" aria-label="Akcje grupowe" hidden>
+  <span class="bulk-count" id="bulkCount"></span>
+  <span class="bulk-sep" aria-hidden="true"></span>
+  <button class="bulk-btn" data-bulk-summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span id="bulkSumLabel">Pokaż podsumowanie</span></button>
+  <button class="bulk-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Pobierz zestawienie</button>
+  <button class="bulk-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Podpisz</button>
+  <button class="bulk-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>Inne funkcje grupowe</button>
+</div>
+
+<div class="proto" id="proto" role="region" aria-label="Ustawienia prototypu">
+  <div class="proto-tgl">Prototyp</div>
+  <div class="proto-body">
+    <div class="pg"><span class="pg-l">Widok</span><div class="seg" role="group" aria-label="Widok">
+      <button data-view="hist" aria-pressed="true">Historia rachunków</button><button data-view="tx" aria-pressed="false">Transakcje i paczki</button></div></div>
+    <div class="pg"><span class="pg-l">Dane</span><div class="seg" role="group" aria-label="Ilość danych">
+      <button data-data="std" aria-pressed="true">Typowe</button><button data-data="big" aria-pressed="false">Dużo danych</button></div></div>
+    <div class="pg"><span class="pg-l">Forma</span><div class="seg" role="group" aria-label="Forma podsumowania">
+      <button data-form="cards" aria-pressed="true">Karty</button><button data-form="list" aria-pressed="false">Tabela</button><button data-form="drill" aria-pressed="false">Karty + szczegóły</button></div></div>
+    <div class="pg" id="pgCols"><span class="pg-l">Układ kart</span><div class="seg" role="group" aria-label="Układ kart na stronie">
+      <button data-cols="2" aria-pressed="true">Dwie kolumny</button><button data-cols="1" aria-pressed="false">Pełna szerokość</button></div></div>
+    <div class="pg" id="pgFoot"><span class="pg-l">Stopka</span><div class="seg" role="group" aria-label="Stopka z sumami w sheecie">
+      <button data-foot="sheet" aria-pressed="true">Przypięta w sheecie</button><button data-foot="table" aria-pressed="false">W tabeli</button></div></div>
+    <div class="pg"><span class="pg-l">Miejsce</span><div class="seg" role="group" aria-label="Miejsce podsumowania">
+      <button data-place="inline" aria-pressed="true">Na stronie</button><button data-place="push" aria-pressed="false">Sheet rozpychający</button><button data-place="over" aria-pressed="false">Sheet nad treścią</button></div></div>
+  </div>
 </div>
 
 <footer>
@@ -564,26 +1140,243 @@
 </footer>
 
 <script>
-/* ---------- Dane ---------- */
-const groups = [
-  { id:'pln', currency:'PLN', accounts:[
-    { name:'Rachunek bieżący',      nrb:'84 1020 1026 0000 1802 0463 7858', cr:68420.00, db:-12315.48 },
-    { name:'Rachunek pomocniczy',   nrb:'61 1020 1026 0000 1702 0512 3344', cr:31200.00, db:-4980.22 },
-    { name:'Rachunek VAT',          nrb:'12 1020 1026 0000 1902 0698 1120', cr:8242.06,  db:-566.36 },
+/* =====================================================================
+   Prototyp: podsumowanie tabeli – widoki „Historia rachunków”
+   i „Transakcje i paczki”, 5 konceptów prezentacji podsumowania.
+   ===================================================================== */
+
+/* ---------- Format ---------- */
+const fmt = n => {
+  const s = n < 0 ? '-' : '';
+  const [i, d] = Math.abs(n).toFixed(2).split('.');
+  return s + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + d;
+};
+// zwykła spacja przed walutą – w wąskich układach kwota może złamać się przed kodem waluty
+const money = (n, c) => `${fmt(n)} ${c}`;
+const gTitle = g => g.currency ? `Rachunki ${g.currency} (${g.accounts.length})` : `Rachunki (${g.accounts.length})`;
+const shortNrb = n => `${n.slice(0, 2)} … ${n.slice(-9)}`;
+const CUR_ORDER = ['PLN', 'EUR', 'USD', 'GBP', 'CHF', 'JPY'];
+
+/* ---------- Generator danych (deterministyczny) ---------- */
+const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const round2 = n => Math.round(n * 100) / 100;
+function nrbFrom(r) {
+  const d = () => Math.floor(r() * 10);
+  const g = () => `${d()}${d()}${d()}${d()}`;
+  return `${d()}${d()} 1020 1026 0000 ${g()} ${g()} ${g()}`;
+}
+
+// Historia – dane typowe (te same co w poprzednich wersjach prototypu)
+const HIST_STD = [
+  { currency:'PLN', accounts:[
+    { name:'Rachunek bieżący',    nrb:'84 1020 1026 0000 1802 0463 7858', cr:68420.00, db:-12315.48 },
+    { name:'Rachunek pomocniczy', nrb:'61 1020 1026 0000 1702 0512 3344', cr:31200.00, db:-4980.22 },
+    { name:'Rachunek VAT',        nrb:'12 1020 1026 0000 1902 0698 1120', cr:8242.06,  db:-566.36 },
   ]},
-  { id:'eur', currency:'EUR', accounts:[
-    { name:'Rachunek walutowy',     nrb:'45 1020 1026 0000 1102 0711 9087', cr:18450.00, db:-6210.75 },
-    { name:'Rachunek walutowy',     nrb:'77 1020 1026 0000 1302 0745 2261', cr:4300.00,  db:0 },
+  { currency:'EUR', accounts:[
+    { name:'Rachunek walutowy',   nrb:'45 1020 1026 0000 1102 0711 9087', cr:18450.00, db:-6210.75 },
+    { name:'Rachunek walutowy',   nrb:'77 1020 1026 0000 1302 0745 2261', cr:4300.00,  db:0 },
   ]},
-  { id:'usd', currency:'USD', accounts:[
-    { name:'Rachunek walutowy',     nrb:'93 1020 1026 0000 1502 0788 4410', cr:12680.00, db:-3945.60 },
-    { name:'Rachunek lokacyjny',    nrb:'08 1020 1026 0000 1602 0790 1185', cr:25000.00, db:-150.00 },
+  { currency:'USD', accounts:[
+    { name:'Rachunek walutowy',   nrb:'93 1020 1026 0000 1502 0788 4410', cr:12680.00, db:-3945.60 },
+    { name:'Rachunek lokacyjny',  nrb:'08 1020 1026 0000 1602 0790 1185', cr:25000.00, db:-150.00 },
   ]},
 ];
 
-// najnowsze na górze; saldo liczone od salda otwarcia
-const opening = 223857.02;
-const txs = [
+const NAMES = {
+  PLN: ['Rachunek bieżący', 'Rachunek pomocniczy', 'Rachunek VAT', 'Rachunek płacowy', 'Rachunek A1 – krajowe',
+        'Rachunek lokacyjny', 'Rachunek pomocniczy – rozliczenia z dostawcami zagranicznymi', 'Rachunek escrow', 'Rachunek inwestycyjny'],
+  EUR: ['Rachunek walutowy', 'Rachunek walutowy', 'Rachunek walutowy – eksport', 'Rachunek lokacyjny', 'Rachunek walutowy – Niemcy',
+        'Rachunek walutowy – Francja', 'Rachunek rozliczeniowy', 'Rachunek walutowy – projekty UE', 'Rachunek escrow',
+        'Rachunek walutowy – Czechy', 'Rachunek kaucyjny', 'Rachunek walutowy – Holandia', 'Rachunek walutowy – Włochy', 'Rachunek pomocniczy'],
+  USD: ['Rachunek walutowy', 'Rachunek walutowy – import', 'Rachunek lokacyjny'],
+  GBP: ['Rachunek walutowy', 'Rachunek walutowy – oddział UK'],
+  CHF: ['Rachunek walutowy', 'Rachunek kredytowy'],
+};
+const SCALE = { PLN:1, EUR:0.23, USD:0.25, GBP:0.2, CHF:0.22, JPY:38 };
+const EUR_COUNT = 14; // test dużej liczby pozycji – w obu zestawach danych
+// Historia, dane typowe: dopełnij grupę EUR do kilkunastu rachunków
+(() => {
+  const r = rng(3), eur = HIST_STD[1].accounts;
+  for (let i = eur.length; i < EUR_COUNT; i++) eur.push({
+    name: NAMES.EUR[i], nrb: nrbFrom(r),
+    cr: round2(400 + r() * 24000), db: i % 4 === 2 ? 0 : -round2(100 + r() * 9000),
+  });
+})();
+
+// Historia – dużo danych
+function histBig() {
+  const r = rng(7);
+  const plan = { PLN:9, EUR:EUR_COUNT, USD:3, GBP:2, CHF:2 };
+  return Object.entries(plan).map(([cur, n]) => ({
+    currency: cur,
+    accounts: Array.from({ length: n }, (_, i) => ({
+      name: NAMES[cur][i % NAMES[cur].length],
+      nrb: nrbFrom(r),
+      cr: round2((2000 + r() * 980000) * SCALE[cur]),
+      db: i % 5 === 3 ? 0 : -round2((500 + r() * 640000) * SCALE[cur]),
+    })),
+  }));
+}
+
+// Transakcje i paczki – komórka wielowalutowa: [{v, c, vat?}]
+function mlCell(r, cur, big, base) {
+  const lines = [{ v: round2(base * SCALE[cur]), c: cur }];
+  const foreign = CUR_ORDER.filter(c => c !== cur && c !== 'GBP' && c !== 'CHF');
+  foreign.forEach((c, i) => {
+    if (big || r() > 0.45 || i === 0) lines.push({ v: round2((50 + r() * base * 0.4) * SCALE[c]), c });
+  });
+  return withVat(lines.sort(byCur));
+}
+// każda kwota w PLN ma pod sobą linię „w tym VAT”
+function withVat(lines) {
+  return lines.flatMap(l => (l.c === 'PLN' && !l.vat) ? [l, { v: round2(l.v * 0.187), c: 'PLN', vat: true }] : [l]);
+}
+function txData(big) {
+  const r = rng(big ? 41 : 19);
+  const plan = big ? { PLN:9, EUR:EUR_COUNT, USD:3, GBP:2, CHF:2 } : { PLN:3, EUR:EUR_COUNT, USD:2 };
+  const src = big ? null : HIST_STD;
+  return Object.entries(plan).map(([cur, n], gi) => ({
+    currency: cur,
+    accounts: Array.from({ length: n }, (_, i) => {
+      const a = src ? src[gi].accounts[i] : { name: NAMES[cur][i % NAMES[cur].length], nrb: nrbFrom(r) };
+      const ddZero = !big && i === n - 1 && cur !== 'PLN';
+      return {
+        name: a.name, nrb: a.nrb,
+        av: [{ v: round2((40000 + r() * (big ? 172000000 : 900000)) * SCALE[cur]), c: cur }],
+        tx: mlCell(r, cur, big, 3000 + r() * (big ? 900000 : 60000)),
+        dd: ddZero ? [{ v: 0, c: cur }] : mlCell(r, cur, big, 800 + r() * (big ? 400000 : 30000)),
+      };
+    }),
+  }));
+}
+
+/* ---------- Konfiguracja widoków ---------- */
+const VIEWS = {
+  hist: {
+    metrics: [
+      { k:'cr', label:'Uznania',     total:'Uznania razem' },
+      { k:'db', label:'Obciążenia',  total:'Obciążenia razem' },
+    ],
+    sumTitle: d => `Rachunki razem (${d.accCount})`,
+    data: big => (big ? histBig() : HIST_STD).map(g => ({
+      ...g, accounts: g.accounts.map(a => ({ ...a, cr:[{ v:a.cr, c:g.currency }], db:[{ v:a.db, c:g.currency }] })),
+    })),
+  },
+  tx: {
+    metrics: [
+      { k:'av', label:'Dostępne środki',   total:'Dostępne środki razem' },
+      { k:'tx', label:'Transakcje',        total:'Transakcje razem' },
+      { k:'dd', label:'Polecenia zapłaty', total:'Polecenia zapłaty razem' },
+    ],
+    sumTitle: d => `Transakcje razem (${d.txCount})`,
+    data: big => [{ currency: null, accounts: txData(big).flatMap(g => g.accounts) }],
+  },
+};
+
+/* ---------- Agregacja ---------- */
+const byCur = (a, b) => (CUR_ORDER.indexOf(a.c) - CUR_ORDER.indexOf(b.c)) || (a.vat - b.vat);
+function sumLines(cells) {
+  const map = new Map();
+  cells.flat().forEach(l => {
+    const key = `${l.c}|${l.vat ? 1 : 0}`;
+    map.set(key, round2((map.get(key) || 0) + l.v));
+  });
+  return [...map.entries()]
+    .map(([k, v]) => { const [c, vat] = k.split('|'); return { v, c, vat: vat === '1' }; })
+    .sort(byCur);
+}
+const lines = cell => `<span class="mlines">${cell.map(l => l.vat
+  ? `<span class="ln vat">w tym VAT: ${money(l.v, l.c)}</span>`
+  : `<span class="ln${l.v < 0 ? ' neg' : ''}">${money(l.v, l.c)}</span>`).join('')}</span>`;
+const nrbSpans = nrb => `<span class="nrb-full">${nrb}</span><span class="nrb-short" aria-hidden="true">${shortNrb(nrb)}</span>`;
+
+/* ---------- Stan ---------- */
+let view = 'hist', big = false, form = 'cards', place = 'inline', cols = 2, foot = 'sheet';
+const FORMS = ['cards', 'ptab', 'list', 'drill'], PLACES = ['inline', 'push', 'over'];
+const LEGACY = { 1:['cards','inline'], 2:['cards','over'], 3:['cards','push'], 4:['cards','push'], 5:['list','over'] };
+try {
+  const h = location.hash.slice(1).split('-');
+  if (/^k[1-5]$/.test(h[0])) [form, place] = LEGACY[h[0][1]];
+  else { if (FORMS.includes(h[0]) && h[0] !== 'ptab') form = h[0]; if (PLACES.includes(h[1])) place = h[1]; }
+  view = h.includes('tx') ? 'tx' : 'hist'; big = h.includes('big'); cols = h.includes('full') ? 1 : 2; foot = h.includes('tfoot') ? 'table' : 'sheet';
+} catch (e) {}
+let D; // bieżące dane
+
+/* ---------- Nawigacja boczna ---------- */
+const I = {
+  collapse:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 9l-3 3 3 3"/>',
+  home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+  tx:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  acc:'<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4M8 13h8"/>',
+  prod:'<rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 10h18"/>',
+  app:'<path d="M14 4H6v16h12V8z"/><path d="m11 15 6-6"/>',
+  adm:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  set:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  old:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4M12 8v4l3 2"/>',
+};
+const ico = k => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6">${I[k]}</svg>`;
+const chevD = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+const chevU = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg>';
+function renderNav() {
+  const open = view === 'tx' ? 'tx' : 'acc';
+  const sub = {
+    tx: ['Transakcje i paczki', 'Utwórz przelew', 'Importuj transakcje', 'Utwórz paczkę', 'Kontrahenci', 'Wymiana plików', 'Pozostałe transakcje'],
+    acc: ['Rachunki bieżące', 'Historia', 'Blokady', 'Wyciągi i raporty', 'Potwierdzanie sald na koniec roku', 'Rachunki zamknięte'],
+  };
+  const active = view === 'tx' ? 'Transakcje i paczki' : 'Historia';
+  const group = (k, label) => `<button class="nav-item">${ico(k)}${label}${open === k ? chevU : chevD}</button>` +
+    (open === k ? sub[k].map(s => `<button class="nav-item nav-sub${s === active ? ' active" aria-current="page' : ''}">${s}</button>`).join('') : '');
+  document.getElementById('sideNav').innerHTML =
+    `<button class="nav-item">${ico('collapse')}Zwiń nawigację</button><div class="nav-sep"></div>
+     <button class="nav-item">${ico('home')}Strona główna</button>
+     ${group('tx', 'Transakcje')}${group('acc', 'Rachunki')}
+     <button class="nav-item">${ico('prod')}Produkty${chevD}</button>
+     <button class="nav-item">${ico('app')}Wnioski</button><div class="nav-sep"></div>
+     <button class="nav-item">${ico('adm')}Administracja${chevD}</button>
+     <button class="nav-item">${ico('set')}Ustawienia${chevD}</button>
+     <button class="nav-item">${ico('old')}Starsza wersja serwisu</button>`;
+}
+
+/* ---------- Strona: nagłówek, filtry, meta ---------- */
+const fIco = {
+  date:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  amt:'<rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/>',
+  acc:'<rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V4h8v4"/>',
+  all:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+};
+const fbtn = (k, label, opt = true) => `<button class="fbtn${opt ? ' fbtn-opt' : ''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${fIco[k]}</svg>${label}</button>`;
+const tagX = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+function renderPage() {
+  const ph = document.getElementById('pageHead');
+  const search = document.getElementById('tSearch');
+  if (view === 'hist') {
+    ph.innerHTML = `<h1>Historia</h1><p class="subtitle">Lista transakcji dla ${D.accCount} rachunków z godz. 8:44</p>`;
+    search.placeholder = 'Znajdź kontrahenta lub tytuł operacji';
+    document.getElementById('fBtns').innerHTML = fbtn('date', 'Data') + fbtn('amt', 'Kwota') + fbtn('acc', 'Rachunki') + fbtn('all', 'Wszystkie filtry', false);
+    document.getElementById('chips').innerHTML = '<button class="chip">Uznania</button><button class="chip">Obciążenia</button>';
+    document.getElementById('metaInfo').innerHTML =
+      `<span>Oglądasz <b>${HIST_TX.length} z ${HIST_TX.length}</b></span><span class="divider"></span><span>Data operacji: <b>od 2026-10-18 do 2026-10-25</b></span>`;
+  } else {
+    ph.innerHTML = `<div class="ph-row"><h1>Transakcje i paczki</h1><button class="btn-sec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Utwórz<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></div>`;
+    search.placeholder = 'Znajdź kontrahenta, tytuł, rachunek';
+    document.getElementById('fBtns').innerHTML = fbtn('date', 'Data') + fbtn('acc', 'Rachunki') + fbtn('all', 'Wszystkie filtry', false);
+    document.getElementById('chips').innerHTML =
+      '<div class="chip-g chip-g1">' + ['Przelewy', 'Paczki'].map(c => `<button class="chip">${c}</button>`).join('') + '</div><span class="chip-sep" aria-hidden="true"></span>' +
+      '<div class="chip-g chip-g2">' + ['Do podpisania', 'Niezrealizowane', 'Zrealizowane', 'Oczekujące', 'Edytowane'].map(c => `<button class="chip">${c}</button>`).join('') + '</div>' +
+      '<label class="switch"><input type="checkbox" role="switch"><span class="sw" aria-hidden="true"></span>Wyłącz grupowanie w paczki</label>';
+    document.getElementById('metaInfo').innerHTML =
+      `<span>Oglądasz <b>50</b> z wielu</span>
+       <span class="ftag">Data realizacji: <b>od 2026-05-17 do 2026-08-15</b><button aria-label="Usuń filtr daty">${tagX}</button></span>
+       <span class="ftag">Rachunki: <b>${D.accCount}</b><button aria-label="Usuń filtr rachunków">${tagX}</button></span>`;
+  }
+  search.setAttribute('aria-label', search.placeholder);
+}
+
+/* ---------- Tabele transakcji ---------- */
+const HIST_OPENING = 223857.02;
+const HIST_TX = [
   { date:'2026-10-24', title:'Przelew przychodzący', type:'Przelew na rachunek', amt:18450.00, ico:'HM',
     rows:[['Z rachunku','29 1140 2004 0000 3502 7741 9921'],['Kontrahent','HURTOWNIA MAZUR SP. Z O.O., UL. PIOTRKOWSKA 120, 90-006 ŁÓDŹ'],['Tytuł','FV 2026/10/0187'],['Identyfikator transakcji','66810291190002541']] },
   { date:'2026-10-23', title:'Opłata za prowadzenie rachunku', type:'Opłata', amt:-150.00, ico:'fee',
@@ -599,173 +1392,465 @@ const txs = [
   { date:'2026-10-18', title:'Przelew przychodzący', type:'Przelew na rachunek', amt:12400.00, ico:'TK',
     rows:[['Z rachunku','52 1050 1461 1000 0090 3311 0458'],['Kontrahent','TRANSKOM LOGISTYKA S.A., UL. ŻNIWNA 4, 94-250 ŁÓDŹ'],['Tytuł','Zwrot kaucji – umowa 14/2025'],['Identyfikator transakcji','66810291190002451']] },
 ];
-
-/* ---------- Format ---------- */
-const fmt = n => {
-  const s = n < 0 ? '-' : '';
-  const [i, d] = Math.abs(n).toFixed(2).split('.');
-  return s + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + d;
+const CP = 'Nordvik Consulting Ltd, 22 Harbour Street, Leeds LS1 4AB, Wielka Brytania';
+const TX_ROWS = [
+  { sel:true, real:'2026-10-06', made:'2026-10-06', amt:'1 000,00 PLN', type:'Przelew jednorazowy', st:'wait', wl:'Nie sprawdzono',
+    rows:[['Kontrahent',CP],['Na rachunek','54 5536 3776 6599 5990 2344 23'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],['Tytuł','FV/7129/2026']] },
+  { sel:true, real:'2026-10-06', made:'2026-10-06', amt:'2 450,00 PLN', type:'Przelew jednorazowy', st:'wait', wl:'Nie sprawdzono',
+    rows:[['Kontrahent','Drukarnia Wisła Sp. z o.o., ul. Kopernika 12, 43-460 Wisła'],['Na rachunek','91 1140 2004 0000 3402 1188 7351'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],['Tytuł','FV/0815/10/2026']] },
+  { real:'2026-10-06', made:'2026-10-06', amt:'12 300,00 PLN', type:'Przelew jednorazowy', st:'wait', wl:'Zgodny', wlOk:true,
+    rows:[['Kontrahent','Agrotech Mazury S.A., ul. Leśna 4, 11-500 Giżycko'],['Na rachunek','27 1050 1445 1000 0092 0344 5512'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],['Tytuł','Zaliczka – umowa 41/2026'],['Weryfikacja odbiorcy (VoP)','Nie sprawdzono']] },
+  { pkg:true, real:'-', made:'2026-10-06', amt:'5 000,00 PLN', count:5, type:'Paczka krajowa', st:'wait', wl:'Nie sprawdzono',
+    rows:[['Paczka','wynagrodzenia-10-2026'],['Z rachunku','54 5536 3776 6599 5990 2344 23']] },
+  { real:'2026-10-06', made:'2026-10-06', amt:'1 246,00 PLN', type:'Przelew split', st:'sign', wl:'Nie sprawdzono',
+    rows:[['Kontrahent','Biuro Rachunkowe Bilans, ul. Narutowicza 8, 90-135 Łódź'],['Na rachunek','63 1240 3028 1111 0010 4455 2190'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],
+          ['Tytuł','ROZLICZENIE FV15050 DETAILS'],['Kwota VAT','233,00 PLN'],['ID kontrahenta','7770000755'],['Numer faktury VAT','INVOICE123/032026'],['Złożono podpisów','1'],['Weryfikacja odbiorcy (VoP)','Nie sprawdzono']] },
+  { real:'-', made:'2026-10-06', amt:'', type:'Wymiana plików', st:'done', wl:'',
+    rows:[['Nazwa pliku','PlikZbiorczy20261006'],['Typ pliku','Inne'],['Rozmiar pliku','1 kB']] },
+  { real:'2026-10-06', made:'2026-10-06', amt:'860,10 PLN', type:'Przelew jednorazowy', st:'wait', wl:'Nie sprawdzono',
+    rows:[['Kontrahent','Serwis Klimatyzacji Polar, ul. Mickiewicza 30, 60-830 Poznań'],['Na rachunek','12 1600 1462 1820 9441 6000 0001'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],['Tytuł','FV/2210/2026'],['Weryfikacja odbiorcy (VoP)','Nie sprawdzono']] },
+  { real:'-', made:'2026-10-06', amt:'', type:'Nowy kontrahent zagraniczny', st:'done', wl:'',
+    rows:[['Typ kontrahenta','Zagraniczny'],['Kontrahent zaufany','Tak'],['Dane kontrahenta','Kontrahent testowy'],['Z rachunku','62 0000 0000 0000 0000 0000 1010']] },
+  { real:'2026-10-06', made:'2026-10-06', amt:'3 990,00 PLN', type:'Przelew jednorazowy', st:'wait', wl:'Nie sprawdzono',
+    rows:[['Kontrahent',CP],['Na rachunek','54 5536 3776 6599 5990 2344 23'],['Z rachunku','44 1090 1234 0000 0702 0011 0004'],['Tytuł','FV/7188/2026'],['Weryfikacja odbiorcy (VoP)','Nie sprawdzono']] },
+];
+const ST = { wait:'Czeka', sign:'Do podpisania', done:'Zrealizowana' };
+const kebab = '<span class="kebab"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>';
+const colset = '<svg class="colset" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Ustawienia kolumn"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 4v16M15 4v16"/></svg>';
+const hIcons = {
+  fee:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  pct:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg>',
 };
-const money = (n, c) => `${fmt(n)} ${c}`;
-const cls = n => n < 0 ? 'num neg' : 'num';
+const selected = new Set(TX_ROWS.map((r, i) => r.sel ? i : -1).filter(i => i >= 0));
 
-/* ---------- Podsumowanie ---------- */
+function renderTable() {
+  const head = document.getElementById('txHead'), body = document.getElementById('txBody');
+  if (view === 'hist') {
+    let bal = HIST_OPENING;
+    const balances = HIST_TX.slice().reverse().map(t => (bal += t.amt)).reverse();
+    head.innerHTML = `<tr>
+      <th class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz wszystkie"></span></th>
+      <th class="c-date">Data operacji<br>Data waluty</th><th class="c-ico"><span class="sr-only">Ikona</span></th>
+      <th class="c-info">Dane operacji</th><th class="c-type">Typ operacji</th><th class="c-amt">Kwota</th>
+      <th class="c-bal">Saldo po operacji</th><th class="c-menu">${colset}</th></tr>`;
+    body.innerHTML = HIST_TX.map((t, i) => `
+      <tr>
+        <td class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz operację"></span></td>
+        <td class="c-date num"><div>${t.date}</div><div>${t.date}</div></td>
+        <td class="c-ico"><span class="tico">${hIcons[t.ico] || t.ico}</span></td>
+        <td class="c-info"><div class="ttitle">${t.title}</div><dl class="dl">${t.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></td>
+        <td class="c-type">${t.type}</td>
+        <td class="c-amt num${t.amt < 0 ? ' neg' : ''}">${money(t.amt, 'PLN')}</td>
+        <td class="c-bal num"><b>${money(balances[i], 'PLN')}</b></td>
+        <td class="c-menu">${kebab}</td>
+      </tr>`).join('');
+    return;
+  }
+  const n = selected.size, all = TX_ROWS.length;
+  head.innerHTML = `<tr>
+    <th class="c-chk"><button class="cb" role="checkbox" aria-checked="${n === 0 ? 'false' : n === all ? 'true' : 'mixed'}" aria-label="Zaznacz wszystkie" data-all></button></th>
+    <th class="c-date">Realizowana<br>Utworzona</th><th class="c-exp"><span class="sr-only">Rozwiń</span></th>
+    <th class="c-info">Dane transakcji</th><th class="c-amt">Kwota</th><th class="c-type">Typ<br>Status</th>
+    <th class="c-wl">Biała lista VAT</th><th class="c-menu">${colset}</th></tr>`;
+  body.innerHTML = TX_ROWS.map((t, i) => `
+    <tr class="${selected.has(i) ? 'sel' : ''}">
+      <td class="c-chk"><button class="cb" role="checkbox" aria-checked="${selected.has(i)}" aria-label="Zaznacz transakcję" data-row="${i}"></button></td>
+      <td class="c-date num"><div>${t.real}</div><div>${t.made}</div></td>
+      <td class="c-exp">${t.pkg ? '<button class="exp-btn" aria-label="Rozwiń paczkę" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>' : ''}</td>
+      <td class="c-info"><dl class="dl">${t.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></td>
+      <td class="c-amt num">${t.amt ? `<b>${t.amt}</b>` : ''}${t.count ? `<div class="sub">Liczba transakcji: ${t.count}</div>` : ''}</td>
+      <td class="c-type"><div>${t.type}</div><div class="st st-${t.st}">${ST[t.st]}</div></td>
+      <td class="c-wl">${t.wl ? `<span class="st ${t.wlOk ? 'st-done' : 'st-none'}">${t.wl}</span>` : ''}</td>
+      <td class="c-menu">${kebab}</td>
+    </tr>`).join('');
+}
+function updateBulk() {
+  const bar = document.getElementById('bulkBar');
+  bar.hidden = !(view === 'tx' && selected.size > 0);
+  document.getElementById('bulkCount').innerHTML = `Zaznaczono <b>${selected.size}</b> z wielu`;
+  document.body.classList.toggle('bulk-on', !bar.hidden);
+}
+document.getElementById('txBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-row]'); if (!b) return;
+  const i = +b.dataset.row; selected.has(i) ? selected.delete(i) : selected.add(i);
+  renderTable(); updateBulk(); syncTxHead();
+  document.querySelector(`[data-row="${i}"]`).focus();
+});
+document.getElementById('txHead').addEventListener('click', e => {
+  if (!e.target.closest('[data-all]')) return;
+  if (selected.size === TX_ROWS.length) selected.clear(); else TX_ROWS.forEach((_, i) => selected.add(i));
+  renderTable(); updateBulk(); syncTxHead();
+  document.querySelector('#txHead [data-all]').focus();
+});
+
+/* ---------- Podsumowania (5 konceptów) ---------- */
 const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>';
-document.getElementById('accCount').textContent = groups.reduce((a, g) => a + g.accounts.length, 0);
-const shortNrb = n => `${n.slice(0, 2)} … ${n.slice(-9)}`;
-const renderSumCards = prefix => groups.map(g => {
-  const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
-  const db = g.accounts.reduce((a, x) => a + x.db, 0);
+const M = () => VIEWS[view].metrics;
+const TM = () => M().filter(m => m.total);
+
+// Koncept 1 (na stronie) i 4 (w panelu): rozwijane karty
+const renderSumCards = prefix => D.groups.map((g, gi) => {
+  const totals = TM().map(m => {
+    const t = sumLines(g.accounts.map(a => a[m.k]), g.currency);
+    return `<span class="tcol"><span class="tl">${m.total}</span><strong>${lines(t)}</strong></span>`;
+  }).join('');
   return `
   <article class="sum-card" data-card>
-    <button class="sum-toggle" aria-expanded="false" aria-controls="${prefix}-${g.id}">
-      <span class="sum-title">Rachunki ${g.currency} (${g.accounts.length}) <span class="chev-c" aria-hidden="true">${chev}</span></span>
-      <span class="totals">
-        <span><strong class="${cls(cr)}">${money(cr, g.currency)}</strong><span>Uznania razem</span></span>
-        <span><strong class="${cls(db)}">${money(db, g.currency)}</strong><span>Obciążenia razem</span></span>
-      </span>
+    <button class="sum-toggle" aria-expanded="false" aria-controls="${prefix}-${gi}">
+      <span class="sum-hl"><span class="sum-title">${gTitle(g)}</span><span class="chev-c" aria-hidden="true">${chev}</span></span>
+      <span class="totals" style="--mc:${TM().length}">${totals}</span>
     </button>
-    <div class="collapse" id="${prefix}-${g.id}">
-      <div class="inner">
-        <table class="acc-table">
-          <thead><tr><th>Rachunki</th><th>Uznania</th><th>Obciążenia</th></tr></thead>
+    <div class="collapse" id="${prefix}-${gi}">
+      <div class="inner"><div class="acc-scroll">
+        <table class="acc-table" style="--mc:${M().length}">
+          <thead><tr><th>Rachunki</th>${M().map(m => `<th>${m.label}</th>`).join('')}</tr></thead>
           <tbody>${g.accounts.map(a => `
             <tr>
-              <td><div class="acc-name">${a.name}</div>${prefix === 'q'
+              <td><div class="acc-name" title="${a.name}">${a.name}</div>${prefix === 'q'
                 ? `<div class="acc-nrb num" title="${a.nrb}"><span aria-hidden="true">${shortNrb(a.nrb)}</span><span class="sr-only">${a.nrb}</span></div>`
                 : `<div class="acc-nrb num">${a.nrb}</div>`}</td>
-              <td data-l="Uznania" class="${cls(a.cr)}">${money(a.cr, g.currency)}</td>
-              <td data-l="Obciążenia" class="${cls(a.db)}">${money(a.db, g.currency)}</td>
+              ${M().map(m => `<td data-l="${m.label}">${lines(a[m.k])}</td>`).join('')}
             </tr>`).join('')}
           </tbody>
         </table>
-      </div>
+      </div></div>
     </div>
   </article>`;
 }).join('');
-document.getElementById('sumGrid').innerHTML = renderSumCards('p');
 
-const bindCards = () => document.querySelectorAll('[data-card]').forEach(card => {
-  const btn = card.querySelector('.sum-toggle');
-  const panel = card.querySelector('.collapse');
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', open);
-    card.classList.toggle('expanded', open);
-    panel.classList.toggle('open', open);
-  });
-});
-
-/* ---------- Koncept 2: panel ---------- */
-const accTotal = groups.reduce((a, g) => a + g.accounts.length, 0);
-document.getElementById('spCount').textContent = accTotal;
-document.getElementById('subCount').textContent = accTotal;
-const panelTables = groups.map(g => {
-  const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
-  const db = g.accounts.reduce((a, x) => a + x.db, 0);
-  return `
-  <section class="pcard" aria-label="Rachunki ${g.currency}">
+// Koncepty 2 i 3: karty z kolumnami wyrównanymi do sum
+const renderPanelTables = () => D.groups.map(g => `
+  <section class="pcard" style="--mc:${M().length}" aria-label="Rachunki ${g.currency}">
     <div class="prow head">
-      <div class="who gname">Rachunki ${g.currency} (${g.accounts.length})</div>
-      <div class="v"><small>Uznania razem</small><strong class="${cls(cr)}">${money(cr, g.currency)}</strong></div>
-      <div class="v"><small>Obciążenia razem</small><strong class="${cls(db)}">${money(db, g.currency)}</strong></div>
+      <div class="who gname">${gTitle(g)}</div>
+      ${M().map(m => m.total
+        ? `<div class="v"><small>${m.total}</small><strong>${lines(sumLines(g.accounts.map(a => a[m.k]), g.currency))}</strong></div>`
+        : '<div class="v v-empty"></div>').join('')}
     </div>
     ${g.accounts.map(a => `
     <div class="prow acc">
-      <div class="who"><div class="n">${a.name}</div><div class="nrb num" title="${a.nrb}"><span class="nrb-full">${a.nrb}</span><span class="nrb-short" aria-hidden="true">${shortNrb(a.nrb)}</span></div></div>
-      <div class="v ${cls(a.cr)}" data-l="Uznania">${money(a.cr, g.currency)}</div>
-      <div class="v ${cls(a.db)}" data-l="Obciążenia">${money(a.db, g.currency)}</div>
+      <div class="who"><div class="n">${a.name}</div><div class="nrb num" title="${a.nrb}">${nrbSpans(a.nrb)}</div></div>
+      ${M().map(m => `<div class="v" data-l="${m.label}">${lines(a[m.k])}</div>`).join('')}
     </div>`).join('')}
-  </section>`;
-}).join('');
-document.getElementById('spBody').innerHTML = `<div class="sp-stack sp-tables">${panelTables}</div><div class="sp-stack sp-cards">${renderSumCards('q')}</div><div class="sp-list"></div>`;
-bindCards();
+  </section>`).join('');
 
-
-/* ---------- Koncept 5: prosta lista na siatce ---------- */
-document.querySelector('.sp-list').innerHTML = `
-  <table class="slist">
-    <thead><tr><th scope="col">Rachunek</th><th scope="col">Uznania</th><th scope="col">Obciążenia</th></tr></thead>
-    ${groups.map(g => {
-      const cr = g.accounts.reduce((a, x) => a + x.cr, 0);
-      const db = g.accounts.reduce((a, x) => a + x.db, 0);
-      return `<tbody>
-        <tr class="g-row"><th scope="rowgroup">Rachunki ${g.currency} (${g.accounts.length})</th>
-          <td class="${cls(cr)}">${money(cr, g.currency)}</td><td class="${cls(db)}">${money(db, g.currency)}</td></tr>
-        ${g.accounts.map(a => `<tr class="a-row">
-          <th scope="row"><span class="a-name">${a.name}</span><span class="a-nrb num" title="${a.nrb}"><span class="nrb-full">${a.nrb}</span><span class="nrb-short" aria-hidden="true">${shortNrb(a.nrb)}</span></span></th>
-          <td class="${cls(a.cr)}">${money(a.cr, g.currency)}</td><td class="${cls(a.db)}">${money(a.db, g.currency)}</td></tr>`).join('')}
-      </tbody>`;
-    }).join('')}
+// Karty + szczegóły: karta z sumami, kliknięcie otwiera sheet z tabelą rachunków grupy
+const chevR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg>';
+const renderDrillCards = () => D.groups.map((g, gi) => `
+  <article class="sum-card drill-card">
+    <button class="sum-toggle" data-drill="${gi}" aria-haspopup="dialog">
+      <span class="sum-title">${gTitle(g)}</span><span class="chev-c" aria-hidden="true">${chevR}</span>
+      <span class="totals" style="--mc:${TM().length}">${TM().map(m => `<span class="tcol"><span class="tl">${m.total}</span><strong>${lines(sumLines(g.accounts.map(a => a[m.k])))}</strong></span>`).join('')}</span>
+    </button>
+  </article>`).join('');
+const renderDetail = g => `
+  <table class="slist" style="--mc:${M().length}">
+    <thead><tr><th scope="col">Rachunek</th>${M().map(m => `<th scope="col">${m.label}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${g.accounts.map(a => `<tr class="a-row">
+        <th scope="row"><span class="a-name" title="${a.name}">${a.name}</span><span class="a-nrb num" title="${a.nrb}">${a.nrb}</span></th>
+        ${M().map(m => `<td data-l="${m.label}">${lines(a[m.k])}</td>`).join('')}</tr>`).join('')}
+    </tbody>
+    ${tfootHTML(...firstFoot(g.accounts), g.accounts)}
   </table>`;
+let drillFrom = null;
+function footHTML(firstLabel, firstValue, accounts) {
+  return `<div class="pf-band" aria-hidden="true"></div>
+    <div class="pf-l" style="grid-column:2;--o:0">${firstLabel}</div><div class="pf-v pf-count" style="grid-column:2;--o:1"><strong class="fcount">${firstValue}</strong></div>
+    ${TM().map((m, i) => { const mi = M().findIndex(x => x.k === m.k);
+      return `<div class="pf-l pf-r" style="grid-column:${mi + 3};--o:${2 + 2 * i}">${m.total}</div><div class="pf-v pf-r" style="grid-column:${mi + 3};--o:${3 + 2 * i}">${lines(sumLines(accounts.map(a => a[m.k])))}</div>`; }).join('')}`;
+}
+const detailFoot = g => footHTML(...firstFoot(g.accounts), g.accounts);
+function alignFoot(foot, t) {
+  if (foot && t && t.tHead && t.tHead.offsetHeight && foot.offsetWidth) {
+    const w = [...t.tHead.rows[0].cells].map(c => c.getBoundingClientRect().width);
+    const fl = foot.getBoundingClientRect(), tl = t.getBoundingClientRect();
+    foot.style.gridTemplateColumns = `${tl.left - fl.left}px ${w.map(x => x + 'px').join(' ')} minmax(0,1fr)`;
+  } else if (foot) foot.style.gridTemplateColumns = '';
+}
+function openDetail(gi, from) {
+  const g = D.groups[gi];
+  drillFrom = from;
+  if (place !== 'inline') {
+    document.getElementById('spH').textContent = gTitle(g);
+    document.getElementById('spDetailBody').innerHTML = renderDetail(g);
+    document.getElementById('spDetailFoot').innerHTML = detailFoot(g);
+    document.getElementById('spDetail').scrollTop = 0;
+    document.body.classList.add('pdetail');
+    setTimeout(() => { document.getElementById('spBack').focus({preventScroll:true}); syncLayout(); }, 50);
+    return;
+  }
+  document.getElementById('dTitle').textContent = `${gTitle(g)}`;
+  document.getElementById('dSub').textContent = view === 'tx' ? 'Szczegóły transakcji i poleceń zapłaty' : 'Szczegóły uznań i obciążeń';
+  document.getElementById('dBody').innerHTML = renderDetail(g);
+  document.getElementById('dFoot').innerHTML = detailFoot(g);
+  document.getElementById('dSheet').classList.add('open');
+  document.body.classList.add('detail-open');
+  setTimeout(() => { document.getElementById('dTitle').focus({preventScroll:true}); syncLayout(); }, 50);
+}
+function closeDetail({pointer = false} = {}) {
+  if (document.body.classList.contains('pdetail')) {
+    document.body.classList.remove('pdetail');
+    document.getElementById('spH').textContent = 'Podsumowanie';
+    if (drillFrom && document.contains(drillFrom)) { drillFrom.classList.toggle('no-ring', pointer); drillFrom.focus({preventScroll:true}); }
+    return;
+  }
+  if (!document.body.classList.contains('detail-open')) return;
+  document.getElementById('dSheet').classList.remove('open');
+  document.body.classList.remove('detail-open');
+  if (drillFrom && document.contains(drillFrom)) { drillFrom.classList.toggle('no-ring', pointer); drillFrom.focus({preventScroll:true}); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-drill]'); if (b) openDetail(+b.dataset.drill, b);
+});
+document.getElementById('dClose').addEventListener('click', e => closeDetail({pointer: e.detail > 0}));
+document.getElementById('spBack').addEventListener('click', e => closeDetail({pointer: e.detail > 0}));
+document.getElementById('dScrim').addEventListener('click', () => closeDetail({pointer:true}));
+
+// Stopka tabeli (wariant „w tabeli”, nieprzypięta)
+const tfootHTML = (firstLabel, firstValue, accounts) => `<tfoot><tr>
+  <td class="ft-count"><div class="ft-l">${firstLabel}</div><div class="ft-v"><strong class="fcount">${firstValue}</strong></div></td>
+  ${M().map(m => `<td><div class="ft-l">${m.total || '&nbsp;'}</div><div class="ft-v">${m.total ? lines(sumLines(accounts.map(a => a[m.k]))) : ''}</div></td>`).join('')}
+</tr></tfoot>`;
+const firstFoot = accounts => view === 'tx' ? ['Liczba transakcji', D.txCount] : ['Liczba rachunków', accounts.length];
+
+// Tabela
+const renderList = () => {
+  const head = `<thead><tr><th scope="col">${view === 'tx' ? 'Nazwa i numer rachunku' : 'Rachunek'}</th>${M().map(m => `<th scope="col">${m.label}</th>`).join('')}</tr></thead>`;
+  const accRow = a => `<tr class="a-row">
+        <th scope="row"><span class="a-name">${a.name}</span><span class="a-nrb num" title="${a.nrb}">${nrbSpans(a.nrb)}</span></th>
+        ${M().map(m => `<td data-l="${m.label}">${lines(a[m.k])}</td>`).join('')}</tr>`;
+  if (view === 'tx') {
+    const all = D.groups.flatMap(g => g.accounts);
+    return `<table class="slist slist-flat" style="--mc:${M().length}">${head}
+      <tbody>${all.map(accRow).join('')}</tbody>
+      ${tfootHTML(...firstFoot(all), all)}</table>`;
+  }
+  return `<table class="slist" style="--mc:${M().length}">${head}
+    ${D.groups.map(g => `<tbody>
+      <tr class="g-row"><th scope="rowgroup">${gTitle(g)}</th>
+        ${M().map(m => `<td data-l="${m.total || ''}">${m.total ? lines(sumLines(g.accounts.map(a => a[m.k]), g.currency)) : ''}</td>`).join('')}</tr>
+      ${g.accounts.map(accRow).join('')}
+    </tbody>`).join('')}
+    ${tfootHTML(...firstFoot(D.groups.flatMap(g => g.accounts)), D.groups.flatMap(g => g.accounts))}
+  </table>`;
+};
+
+function renderSummaries() {
+  document.getElementById('sumH').textContent = VIEWS[view].sumTitle(D);
+  document.getElementById('sumInline').innerHTML =
+    `<div class="sum-grid f-box f-cards-box" id="sumGrid">${renderSumCards('p')}</div>` +
+    `<div class="in-ptab f-box f-ptab-box">${renderPanelTables()}</div>` +
+    `<div class="sp-list in-list f-box f-list-box">${renderList()}</div>` +
+    `<div class="sum-grid f-box f-drill-box">${renderDrillCards()}</div>`;
+  document.getElementById('spSub').textContent = '';
+  document.getElementById('spBody').innerHTML =
+    `<div class="sp-stack sp-tables f-box f-ptab-box">${renderPanelTables()}</div>` +
+    `<div class="sp-stack sp-cards f-box f-cards-box">${renderSumCards('q')}</div>` +
+    `<div class="sp-list f-box f-list-box">${renderList()}</div>` +
+    `<div class="sp-stack f-box f-drill-box">${renderDrillCards()}</div>`;
+  document.querySelectorAll('#sumInline [data-refresh], #spBody [data-refresh]').forEach(bindRefresh);
+  const foot = document.getElementById('spFoot');
+  { const all = D.groups.flatMap(g => g.accounts); foot.innerHTML = footHTML(...firstFoot(all), all); }
+  requestAnimationFrame(syncLayout);
+  document.querySelectorAll('[data-card]').forEach(card => {
+    const btn = card.querySelector('.sum-toggle');
+    const col = card.querySelector('.collapse');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      card.classList.toggle('expanded', open);
+      col.classList.toggle('open', open);
+      syncLayout();
+    });
+  });
+}
+
+/* ---------- Przypięty nagłówek tabeli transakcji ---------- */
+const txWrapEl = document.querySelector('.tx-wrap');
+const stick = document.createElement('div');
+stick.className = 'tx-stick'; stick.setAttribute('aria-hidden', 'true');
+stick.innerHTML = '<div class="tx-stick-in"><table class="tx tx-clone"><thead></thead></table></div>';
+txWrapEl.parentNode.insertBefore(stick, txWrapEl);
+const stickIn = stick.firstElementChild, clone = stick.querySelector('table');
+function syncTxHead() {
+  const src = document.getElementById('txHead');
+  if (!src.rows.length || !src.offsetHeight) { stick.style.display = 'none'; return; }
+  stick.style.display = '';
+  clone.tHead.innerHTML = src.innerHTML;
+  const w = [...src.rows[0].cells].map(c => c.getBoundingClientRect().width);
+  clone.style.width = document.getElementById('txTable').getBoundingClientRect().width + 'px';
+  [...clone.tHead.rows[0].cells].forEach((c, i) => { c.style.width = w[i] + 'px'; c.style.minWidth = w[i] + 'px'; c.style.maxWidth = w[i] + 'px'; });
+  stickIn.style.width = txWrapEl.clientWidth + 'px';
+  stickIn.scrollLeft = txWrapEl.scrollLeft;
+  const top = src.getBoundingClientRect().top;
+  stick.classList.toggle('on', top < 72);
+}
+txWrapEl.addEventListener('scroll', () => { stickIn.scrollLeft = txWrapEl.scrollLeft; }, {passive:true});
+addEventListener('scroll', () => { const src = document.getElementById('txHead'); if (src.offsetHeight) stick.classList.toggle('on', src.getBoundingClientRect().top < 72); }, {passive:true});
+stick.addEventListener('click', e => { if (e.target.closest('[data-all]')) document.querySelector('#txHead [data-all]').click(); });
+
+/* ---------- Układ zależny od pomiarów ---------- */
+function syncLayout() {
+  // wysokość nagłówka tabeli – pod nim przypinają się wiersze sum grup
+  document.querySelectorAll('.slist').forEach(t => {
+    const th = t.tHead; if (th && th.offsetHeight) t.style.setProperty('--th-h', th.offsetHeight + 'px');
+  });
+  // stopka panelu wyrównana do kolumn tabeli
+  alignFoot(document.getElementById('spFoot'), document.querySelector('#spBody .sp-list .slist'));
+  alignFoot(document.getElementById('spDetailFoot'), document.querySelector('#spDetailBody .slist'));
+  alignFoot(document.getElementById('dFoot'), document.querySelector('#dBody .slist'));
+  // karty: sumy w nagłówku wyrównane do kolumn tabeli rachunków
+  const narrow = matchMedia('(max-width:720px)').matches;
+  document.querySelectorAll('.sum-card[data-card]').forEach(card => {
+    const tot = card.querySelector('.totals'), tbl = card.querySelector('.acc-table');
+    tot.style.gridTemplateColumns = ''; tot.classList.remove('aligned');
+    if (narrow || !tbl || !tbl.offsetWidth || !tot.offsetWidth) return;
+    const cells = [...tbl.tHead.rows[0].cells].slice(1);
+    const tl = tot.getBoundingClientRect().left;
+    const box = c => { const r = c.getBoundingClientRect(), cs = getComputedStyle(c); return [r.left + parseFloat(cs.paddingLeft) - tl, r.right - parseFloat(cs.paddingRight) - tl]; };
+    const m = M(), cols = []; let x = 0;
+    cells.forEach((c, i) => {
+      const [a, b] = box(c);
+      cols.push(`${Math.max(0, a - x)}px`, `${b - a}px`); x = b;
+    });
+    tot.style.gridTemplateColumns = cols.join(' ');
+    [...tot.children].forEach((el, i) => {
+      const mi = m.findIndex(mm => mm.total === TM()[i].total);
+      el.style.gridColumn = String(2 * mi + 2);
+    });
+    tot.classList.add('aligned');
+    // tytuł z chevronem w jednym wierszu z sumami – o ile się mieści
+    card.classList.remove('hl-stack');
+    const hl = card.querySelector('.sum-hl'), first = tot.firstElementChild;
+    if (place === 'push' && card.closest('.side-panel')) card.classList.add('hl-stack');
+    else if (hl && first && hl.getBoundingClientRect().right > first.getBoundingClientRect().left - 16) card.classList.add('hl-stack');
+  });
+  // przypięty nagłówek tabeli transakcji: kopia z szerokościami kolumn oryginału
+  syncTxHead();
+  // chipy statusów zawinięte do nowej linii jako całość
+  const c = document.getElementById('chips'), g1 = c.querySelector('.chip-g1'), g2 = c.querySelector('.chip-g2');
+  c.classList.remove('wrapped');
+  if (g1 && g2) c.classList.toggle('wrapped', g2.offsetTop > g1.offsetTop + 4);
+}
+new ResizeObserver(() => syncLayout()).observe(document.querySelector('.main'));
+new ResizeObserver(() => syncLayout()).observe(document.getElementById('sidePanel'));
+
+/* ---------- Render całości ---------- */
+function renderAll() {
+  const groups = VIEWS[view].data(big);
+  D = {
+    groups,
+    accCount: groups.reduce((a, g) => a + g.accounts.length, 0),
+    txCount: big ? fmt(1248).replace(',00', '') : 200,
+  };
+  document.body.classList.toggle('v-tx', view === 'tx');
+  document.body.classList.toggle('d-big', big);
+  renderNav(); renderPage(); renderTable(); renderSummaries(); updateBulk(); requestAnimationFrame(syncLayout);
+}
 
 /* ---------- Pokaż / ukryj podsumowanie ---------- */
 const sumBtn = document.getElementById('sumToggle');
 const summary = document.getElementById('summary');
 const panel = document.getElementById('sidePanel');
-let concept = 1;
-try { const m = location.hash.match(/^#k([1-5])$/); if (m) concept = +m[1]; } catch (e) {}
 
 function setSummary(open, {returnFocus = false, pointer = false} = {}) {
+  if (!open && typeof closeDetail === 'function') closeDetail();
   sumBtn.setAttribute('aria-expanded', open);
-  document.getElementById('sumLabel').textContent = open ? 'Ukryj podsumowanie' : 'Pokaż podsumowanie';
-  const inline = concept === 1;
+  const label = open ? 'Ukryj podsumowanie' : 'Pokaż podsumowanie';
+  document.getElementById('sumLabel').textContent = label;
+  document.getElementById('bulkSumLabel').textContent = label;
+  const inline = place === 'inline';
   summary.classList.toggle('open', open && inline);
   panel.classList.toggle('open', open && !inline);
   document.body.classList.toggle('panel-open', open && !inline);
   if (open && !inline) setTimeout(() => document.getElementById('spH').focus({preventScroll:true}), 50);
+  setTimeout(syncLayout, 320);
   if (!open && returnFocus) {
     // po zamknięciu myszą fokus wraca na przycisk bez obwódki; obwódka tylko przy obsłudze klawiaturą
     sumBtn.classList.toggle('no-ring', pointer);
     sumBtn.focus();
   }
 }
-function setConcept(c) {
-  setSummary(false);
-  concept = c;
-  document.body.classList.toggle('k3', c === 3 || c === 4);
-  document.body.classList.toggle('k4', c === 4);
-  document.body.classList.toggle('k5', c === 5);
-  if (c === 3 || c === 4) { panel.setAttribute('role', 'region'); panel.removeAttribute('aria-modal'); }
-  else { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); }
-  sumBtn.setAttribute('aria-controls', c === 1 ? 'summary' : 'sidePanel');
-  document.querySelectorAll('[data-concept]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.concept === c));
-  try { history.replaceState(null, '', '#k' + c); } catch (e) { /* podgląd w sandboxie – adres się nie zmienia */ }
+const isOpen = () => sumBtn.getAttribute('aria-expanded') === 'true';
+// panel prototypu: pokazuj tylko opcje, które mają sens dla bieżącej formy i miejsca
+function syncProto() {
+  document.getElementById('pgCols').hidden = !(place === 'inline' && (form === 'cards' || form === 'drill'));
+  document.getElementById('pgFoot').hidden = !(form === 'drill' || (form === 'list' && place !== 'inline'));
 }
-sumBtn.addEventListener('click', () => setSummary(sumBtn.getAttribute('aria-expanded') !== 'true'));
+function syncHash() {
+  syncProto();
+  try { history.replaceState(null, '', `#${form}-${place}${view === 'tx' ? '-tx' : ''}${big ? '-big' : ''}${cols === 1 ? '-full' : ''}${foot === 'table' ? '-tfoot' : ''}`); } catch (e) { /* podgląd w sandboxie */ }
+}
+function setMode(f, pl) {
+  closeDetail();
+  const wasOpen = isOpen();
+  if (wasOpen && pl !== place) setSummary(false);
+  form = f; place = pl;
+  document.body.classList.toggle('k3', place === 'push');
+  FORMS.forEach(x => document.body.classList.toggle('f-' + x, x === form));
+  if (place === 'push') { panel.setAttribute('role', 'region'); panel.removeAttribute('aria-modal'); }
+  else { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); }
+  sumBtn.setAttribute('aria-controls', place === 'inline' ? 'summary' : 'sidePanel');
+  document.querySelectorAll('[data-form]').forEach(b => b.setAttribute('aria-pressed', b.dataset.form === form));
+  document.querySelectorAll('[data-place]').forEach(b => b.setAttribute('aria-pressed', b.dataset.place === place));
+  if (wasOpen) setSummary(true);
+  syncHash();
+  requestAnimationFrame(syncLayout);
+}
+function setViewData(v, b) {
+  if (typeof closeDetail === 'function') closeDetail();
+  const wasOpen = isOpen();
+  view = v; big = b;
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === view));
+  document.querySelectorAll('[data-data]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.data === 'big') === big));
+  renderAll();
+  if (wasOpen) setSummary(true);
+  syncHash();
+}
+
+sumBtn.addEventListener('click', () => setSummary(!isOpen()));
 sumBtn.addEventListener('blur', () => sumBtn.classList.remove('no-ring'));
 sumBtn.addEventListener('keydown', () => sumBtn.classList.remove('no-ring'));
+document.querySelector('[data-bulk-summary]').addEventListener('click', () => setSummary(!isOpen()));
 document.getElementById('spClose').addEventListener('click', e => setSummary(false, {returnFocus:true, pointer: e.detail > 0}));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && panel.classList.contains('open')) setSummary(false, {returnFocus:true});
+  if (e.key !== 'Escape') return;
+  if (document.body.classList.contains('detail-open') || document.body.classList.contains('pdetail')) { closeDetail(); return; }
+  if (panel.classList.contains('open')) setSummary(false, {returnFocus:true});
 });
-document.querySelectorAll('[data-concept]').forEach(b => b.addEventListener('click', () => setConcept(+b.dataset.concept)));
-document.body.classList.add('no-anim');
-setConcept(concept);
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
+document.querySelectorAll('[data-form]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.form, place)));
+document.querySelectorAll('[data-place]').forEach(b => b.addEventListener('click', () => setMode(form, b.dataset.place)));
+function setCols(c) {
+  cols = c;
+  document.body.classList.toggle('cards-full', cols === 1);
+  document.querySelectorAll('[data-cols]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cols === cols));
+  syncHash();
+  requestAnimationFrame(syncLayout);
+}
+document.querySelectorAll('[data-cols]').forEach(b => b.addEventListener('click', () => setCols(+b.dataset.cols)));
+function setFoot(f) {
+  foot = f;
+  document.body.classList.toggle('foot-table', foot === 'table');
+  document.querySelectorAll('[data-foot]').forEach(b => b.setAttribute('aria-pressed', b.dataset.foot === foot));
+  syncHash();
+  requestAnimationFrame(syncLayout);
+}
+document.querySelectorAll('[data-foot]').forEach(b => b.addEventListener('click', () => setFoot(b.dataset.foot)));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setViewData(b.dataset.view, big)));
+document.querySelectorAll('[data-data]').forEach(b => b.addEventListener('click', () => setViewData(view, b.dataset.data === 'big')));
+function bindRefresh(b) {
+  b.addEventListener('click', () => { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); });
+}
+document.querySelectorAll('.sum-head [data-refresh], .sp-head [data-refresh]').forEach(bindRefresh);
 
-/* ---------- Tabela transakcji ---------- */
-const icons = {
-  fee:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
-  pct:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg>',
-};
-let bal = opening;
-const balances = txs.slice().reverse().map(t => (bal += t.amt)).reverse();
-document.getElementById('cnt').textContent = `${txs.length} z ${txs.length}`;
-document.getElementById('txBody').innerHTML = txs.map((t, i) => `
-  <tr>
-    <td class="c-chk"><span class="cb" role="checkbox" aria-checked="false" aria-label="Zaznacz operację"></span></td>
-    <td class="c-date num"><div>${t.date}</div><div>${t.date}</div></td>
-    <td class="c-ico"><span class="tico">${icons[t.ico] || t.ico}</span></td>
-    <td class="c-info">
-      <div class="ttitle">${t.title}</div>
-      <dl class="dl">${t.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-    </td>
-    <td class="c-type">${t.type}</td>
-    <td class="c-amt ${cls(t.amt)}">${money(t.amt, 'PLN')}</td>
-    <td class="c-bal num"><b>${money(balances[i], 'PLN')}</b></td>
-    <td class="c-menu"><span class="kebab"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></td>
-  </tr>`).join('');
+/* ---------- Start ---------- */
+document.body.classList.add('no-anim');
+setViewData(view, big);
+setMode(form, place);
+setCols(cols);
+setFoot(foot);
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
 
 /* ---------- Nawigacja mobilna ---------- */
 const hb = document.getElementById('hamburger');
@@ -776,12 +1861,6 @@ const toggleNav = force => {
 };
 hb.addEventListener('click', () => toggleNav());
 document.getElementById('backdrop').addEventListener('click', () => { toggleNav(false); if (panel.classList.contains('open')) setSummary(false, {returnFocus:true, pointer:true}); });
-
-/* ---------- Cień przy przypiętej kolumnie akcji ---------- */
-const txWrap = document.querySelector('.tx-wrap');
-const updOverflow = () => txWrap.classList.toggle('overflow', txWrap.scrollLeft + txWrap.clientWidth < txWrap.scrollWidth - 1);
-txWrap.addEventListener('scroll', updOverflow, {passive:true});
-new ResizeObserver(updOverflow).observe(txWrap);
 </script>
 </body>
 </html>
